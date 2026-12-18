@@ -26,14 +26,14 @@ it.each([
     expect(lines.slice(0, -1)).toEqual(
       Object.entries(screen.selections).map(([field, value]) => {
         const c = d.contexts.find((c) => c.field === field)!;
-        expect(result.slots[field].value).toBe(c.confirmed);
+        expect([c.confirmed].flat()).toContain(result.slots[field].value);
         return c.label.replace(/\*$/, "") + " → " + value;
       }),
     );
     for (const label of [screen.totalLabel, screen.action, screen.stopBefore])
       if (label) expect(lines.at(-1)).toContain(label);
   }
-  expect(result.steps.join(" ")).not.toMatch(/₱|PHP\s*\d|@|\b\d{7}/);
+  expect(result.steps.join(" ")).not.toMatch(/₱(?!XX\.XX)|PHP\s*\d|@|\b\d{7}/);
 });
 it("requires the exact location before guiding", () => {
   for (const q of ["notary book", "notarial register in Cebu"]) {
@@ -59,7 +59,7 @@ it.each([{ payorType: "1" }, { ...answers, withFeeExemption: "yes" }])(
 );
 it("keeps discovery-only siblings separate", () => {
   for (const i of d.intents.filter(
-    (i) => i.id !== "register" && i.evidence?.includes("mandaue"),
+    (i) => d.coverage.find((row) => row.intent === i.id)?.level === "L2",
   )) {
     const result = resolve(i.label + " in Mandaue", answers, d);
     expect(result.slots.intent.value).toBe(i.id);

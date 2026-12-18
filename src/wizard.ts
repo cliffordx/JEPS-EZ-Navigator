@@ -36,12 +36,13 @@ export const screens = [
   {
     title: "Assessment",
     fields: [],
-    instruction: "Review TOTAL AMOUNT TO BE PAID. Select Proceed to Summary.",
+    instruction:
+      "Review TOTAL AMOUNT TO BE PAID (₱XX.XX is a placeholder). JEPS shows the actual amount. Select Proceed to Summary.",
   },
   {
     title: "Summary",
     fields: [],
     instruction:
-      "Review the transaction and TOTAL AMOUNT. Stop here before Confirm.",
+      "Review the transaction and TOTAL AMOUNT (₱XX.XX is a placeholder). Stop here before Confirm.",
   },
 ];

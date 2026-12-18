@@ -63,7 +63,7 @@ const data = z.strictObject({
       parents: z.record(id, id),
       evidence: id,
       complete: z.boolean(),
-      confirmed: id.optional(),
+      confirmed: z.union([id, z.array(id).min(1)]).optional(),
       visible: z.boolean(),
       enabled: z.boolean(),
       required: z.enum(["yes", "no", "unknown"]),
@@ -84,15 +84,33 @@ const data = z.strictObject({
       place: id.nullable(),
       evidence: z.array(id).min(1),
       verified: z.boolean(),
+      requirements: z.array(z.literal("Number of Pages")).length(1).optional(),
       wizard: z.literal(true).optional(),
       confirm: z.array(field).optional(),
       selections: z.array(z.strictObject({ context: id, option: id })).min(1),
     }),
   ),
-  coverage: z.array(z.strictObject({ intent: id, reason: label })),
+  coverage: z.array(
+    z.strictObject({
+      intent: id,
+      reason: label,
+      level: z.enum(["L1", "L2", "L3", "L4"]).optional(),
+      listed: z.strictObject({ context: id, option: id }).optional(),
+      navigation: z
+        .strictObject({
+          prefix: id,
+          caseType: id,
+          requirements: z.array(label).min(1).optional(),
+          source: id.optional(),
+        })
+        .optional(),
+    }),
+  ),
 });
 export type Catalog = z.infer<typeof data>;
 
+const confirmed = (c: Catalog["contexts"][number]) =>
+  c.confirmed === undefined ? [] : [c.confirmed].flat();
 function unique(keys: string[]) {
   if (new Set(keys).size !== keys.length)
     throw Error("Duplicate: " + keys.join(", "));
@@ -163,7 +181,8 @@ export function parseCatalog(raw: unknown): Catalog {
       )
     )
       throw Error("Invalid context " + c.id);
-    if (c.confirmed && !c.options.some((o) => o.id === c.confirmed))
+    unique(confirmed(c));
+    if (confirmed(c).some((key) => !c.options.some((o) => o.id === key)))
       throw Error("Unknown observed option");
     unique(c.options.map((o) => o.id));
     unique(c.options.map((o) => o.label));
@@ -190,7 +209,7 @@ export function parseCatalog(raw: unknown): Catalog {
       if (
         r.verified &&
         ((r.wizard
-          ? c.confirmed !== o.id
+          ? !confirmed(c).includes(o.id)
           : !c.complete || c.required === "unknown") ||
           !c.visible ||
           !c.enabled ||
@@ -201,6 +220,13 @@ export function parseCatalog(raw: unknown): Catalog {
       values[c.field] = o.id;
     }
     if (r.wizard) {
+      if (r.requirements && values.withFeeExemption !== "no")
+        throw Error("Unsupported requirement condition");
+      if (
+        r.verified &&
+        d.coverage.find((row) => row.intent === r.intent)?.level !== "L4"
+      )
+        throw Error("Missing summary evidence");
       const order = screens.flatMap((screen) => screen.fields);
       if (
         !r.place ||
@@ -212,6 +238,53 @@ export function parseCatalog(raw: unknown): Catalog {
     predicates.push(JSON.stringify([r.intent, r.place, signature(values)]));
   }
   unique(predicates);
+  for (const row of d.coverage) {
+    const { level, listed, navigation } = row;
+    if (
+      (level === "L1") !== !!listed ||
+      (level === "L2" || level === "L3") !== !!navigation
+    )
+      throw Error("Missing coverage binding");
+    if (
+      listed &&
+      !d.contexts.some(
+        (c) =>
+          c.id === listed.context &&
+          c.options.some((o) => o.id === listed.option),
+      )
+    )
+      throw Error("Unknown catalogue option");
+    if (
+      level === "L4" &&
+      !d.routes.some((r) => r.verified && r.wizard && r.intent === row.intent)
+    )
+      throw Error("Missing complete route");
+    if (navigation) {
+      const prefix = d.routes.find(
+        (r) => r.id === navigation.prefix && r.wizard && r.verified,
+      );
+      const cases = d.contexts.find(
+        (c) =>
+          c.field === "caseType" &&
+          prefix?.selections.some((s) => s.context === c.id),
+      );
+      const target = cases?.options.find(
+        (o) => o.id === navigation.caseType && o.visible && o.enabled,
+      );
+      if (
+        !target ||
+        target.label !== d.intents.find((i) => i.id === row.intent)?.label
+      )
+        throw Error("Invalid partial path");
+      if (
+        level === "L3"
+          ? !navigation.requirements ||
+            !d.evidence.some((e) => e.id === navigation.source)
+          : navigation.requirements || navigation.source
+      )
+        throw Error("Invalid requirements evidence");
+    }
+  }
   return d;
 }
 
@@ -221,6 +294,12 @@ export function coverageReport(d: Catalog) {
     enumeratedContexts: d.contexts.filter((c) => c.complete).length,
     verifiedRoutes: d.routes.filter((r) => r.verified).length,
     totalPossibleContexts: null,
+    levels: Object.fromEntries(
+      ["L1", "L2", "L3", "L4"].map((level) => [
+        level,
+        d.coverage.filter((r) => r.level === level).length,
+      ]),
+    ),
     inventory: d.coverage,
   };
 }

@@ -48,3 +48,21 @@ The evidence establishes navigation for one path. It does not establish entitlem
 | Combined through Summary | 11 | 9 | 1 |
 
 Only the selected station and a subset of Case Types were retained. Missing entries cannot establish absence. [Next discovery batches](discovery.md) distinguish dropdown leads from official documentation. No nationwide denominator is known.
+
+## Certification trace and combined inventory · 18 December 2026
+
+The [second trace](../data/observations/certification.json) covers Certifying Copies of Document Fee - Sec. 7(j). The owner reported Other Services and Individual. The intermediate court choices follow the previously observed Mandaue path. The resulting clerk’s office was independently confirmed at Summary. The certification run did not separately recapture every intermediate selection.
+
+- Case Details showed Miscellaneous and Other Fees and the ordinary certification option. Its HTML value was 2 and the archived variant was 3. Both particulars fields were mandatory. No entries were retained.
+- Applicant was the sole available Party Type. Before the exemption answer no page field appeared. After No, Number of Pages appeared as required. Yes remains untested.
+- Assessment showed the ordinary certification label and a formatted total. Summary showed the same office, certification label, TOTAL AMOUNT and Confirm. No payment or confirmation was performed. The displayed placeholder in the guide is independent of the site’s value.
+
+| Highest evidence per intent | Count | What the guide may show |
+| --- | ---: | --- |
+| L1 · Catalogued | 3 | Initial service option only |
+| L2 · Navigation observed | 14 | Mandaue context through a listed Case Type, no instructions beyond it |
+| L3 · Requirements identified | 0 | Source-backed requirements alongside partial navigation, no full route |
+| L4 · End-to-end | 2 | Seven screens through Summary for the observed conditions |
+| Ungraded | 2 | Court enquiry and documentation-only clearance |
+
+The 13 distinct dropdown contexts include two extra certification contexts for party and exemption. Eleven are enumerated. Station and Case Type remain partial. L3 has synthetic test coverage only. Levels describe evidence for the recorded context, never nationwide availability. No new JEPS requests were made to expand this inventory.

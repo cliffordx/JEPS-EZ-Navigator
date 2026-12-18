@@ -1,5 +1,5 @@
 {
-  "version": "0.2.0",
+  "version": "0.3.0",
   "evidence": [
     {
       "id": "faq",
@@ -35,6 +35,13 @@
       "url": "https://sb.judiciary.gov.ph/faq/",
       "observedAt": "2026-12-18T05:17:00Z",
       "scope": "Sandiganbayan FAQ on clearance payment channels."
+    },
+    {
+      "id": "cert-trace",
+      "url": "https://epayment.judiciary.gov.ph/AssessmentCalculator",
+      "observedAt": "2026-12-18",
+      "kind": "interface",
+      "scope": "Mandaue · Certifying Copies of Document Fee · Individual without fee exemption. Observed through Summary (7/7)."
     }
   ],
   "intents": [
@@ -122,10 +129,14 @@
         "Certifying Copies of Document Fee - Sec. 7(j)",
         "certifying copies",
         "certified copies",
-        "certified copy"
+        "certified copy",
+        "certifying copies of document fee",
+        "document certification",
+        "certified true copy",
+        "certified true copies"
       ],
       "evidence": [
-        "mandaue"
+        "cert-trace"
       ]
     },
     {
@@ -251,6 +262,61 @@
       ],
       "evidence": [
         "clearance"
+      ]
+    },
+    {
+      "id": "depositions",
+      "label": "For Taking and Certifying Depositions, including Oaths - Sec. 12(h)",
+      "aliases": [
+        "For Taking and Certifying Depositions, including Oaths - Sec. 12(h)",
+        "certifying depositions"
+      ],
+      "evidence": [
+        "mandaue"
+      ]
+    },
+    {
+      "id": "inventory",
+      "label": "Inventory of Goods Levied Fee - Sec. 10(i)",
+      "aliases": [
+        "Inventory of Goods Levied Fee - Sec. 10(i)",
+        "inventory of goods levied"
+      ],
+      "evidence": [
+        "mandaue"
+      ]
+    },
+    {
+      "id": "levy",
+      "label": "Levying on Execution on Personal or Real Property Fee - Sec. 10(j)",
+      "aliases": [
+        "Levying on Execution on Personal or Real Property Fee - Sec. 10(j)",
+        "levying on execution"
+      ],
+      "evidence": [
+        "mandaue"
+      ]
+    },
+    {
+      "id": "garnishment",
+      "label": "Notice of Garnishment Fee - Sec. 10(k)",
+      "aliases": [
+        "Notice of Garnishment Fee - Sec. 10(k)",
+        "notice of garnishment"
+      ],
+      "evidence": [
+        "mandaue"
+      ]
+    },
+    {
+      "id": "publication",
+      "label": "Posting and Publication Fee - Sec. 10(h)",
+      "aliases": [
+        "Posting and Publication Fee - Sec. 10(h)",
+        "posting and publication"
+      ],
+      "evidence": [
+        "mandaue"
       ]
     }
   ],
@@ -788,6 +854,24 @@
           "enabled": true
         },
         {
+          "id": "depositions",
+          "label": "For Taking and Certifying Depositions, including Oaths - Sec. 12(h)",
+          "visible": true,
+          "enabled": true
+        },
+        {
+          "id": "inventory",
+          "label": "Inventory of Goods Levied Fee - Sec. 10(i)",
+          "visible": true,
+          "enabled": true
+        },
+        {
+          "id": "levy",
+          "label": "Levying on Execution on Personal or Real Property Fee - Sec. 10(j)",
+          "visible": true,
+          "enabled": true
+        },
+        {
           "id": "mediation",
           "label": "Mediation Fee Payment",
           "visible": true,
@@ -818,6 +902,18 @@
           "enabled": true
         },
         {
+          "id": "garnishment",
+          "label": "Notice of Garnishment Fee - Sec. 10(k)",
+          "visible": true,
+          "enabled": true
+        },
+        {
+          "id": "publication",
+          "label": "Posting and Publication Fee - Sec. 10(h)",
+          "visible": true,
+          "enabled": true
+        },
+        {
           "id": "subpoena",
           "label": "Subpoena Fee - Sec. 10(b)",
           "visible": true,
@@ -842,7 +938,10 @@
           "enabled": true
         }
       ],
-      "confirmed": "notary-book-costs"
+      "confirmed": [
+        "notary-book-costs",
+        "certifying"
+      ]
     },
     {
       "id": "mandaue-partyType",
@@ -891,6 +990,73 @@
         "partyType": "applicant"
       },
       "evidence": "mandaue",
+      "complete": true,
+      "visible": true,
+      "enabled": true,
+      "required": "unknown",
+      "options": [
+        {
+          "id": "yes",
+          "label": "Yes",
+          "visible": true,
+          "enabled": true
+        },
+        {
+          "id": "no",
+          "label": "No",
+          "visible": true,
+          "enabled": true
+        }
+      ],
+      "confirmed": "no"
+    },
+    {
+      "id": "cert-partyType",
+      "field": "partyType",
+      "label": "Party Type",
+      "parents": {
+        "serviceType": "2",
+        "payorType": "0",
+        "courtLevel": "5",
+        "courtType": "rtc",
+        "judicialRegion": "region07",
+        "province": "cebu",
+        "courtStation": "mandaue-clerk",
+        "caseCategory": "miscellaneous",
+        "caseType": "certifying"
+      },
+      "evidence": "cert-trace",
+      "complete": true,
+      "visible": true,
+      "enabled": true,
+      "required": "unknown",
+      "options": [
+        {
+          "id": "applicant",
+          "label": "Applicant",
+          "visible": true,
+          "enabled": true
+        }
+      ],
+      "confirmed": "applicant"
+    },
+    {
+      "id": "cert-withFeeExemption",
+      "field": "withFeeExemption",
+      "label": "With Fee Exemption",
+      "parents": {
+        "serviceType": "2",
+        "payorType": "0",
+        "courtLevel": "5",
+        "courtType": "rtc",
+        "judicialRegion": "region07",
+        "province": "cebu",
+        "courtStation": "mandaue-clerk",
+        "caseCategory": "miscellaneous",
+        "caseType": "certifying",
+        "partyType": "applicant"
+      },
+      "evidence": "cert-trace",
       "complete": true,
       "visible": true,
       "enabled": true,
@@ -973,24 +1139,105 @@
           "option": "no"
         }
       ]
+    },
+    {
+      "id": "mandaue-certification",
+      "intent": "certifying",
+      "place": "mandaue",
+      "evidence": [
+        "initial",
+        "mandaue",
+        "cert-trace"
+      ],
+      "verified": true,
+      "wizard": true,
+      "confirm": [
+        "payorType",
+        "withFeeExemption"
+      ],
+      "selections": [
+        {
+          "context": "initial-serviceType",
+          "option": "2"
+        },
+        {
+          "context": "initial-payorType",
+          "option": "0"
+        },
+        {
+          "context": "mandaue-courtLevel",
+          "option": "5"
+        },
+        {
+          "context": "mandaue-courtType",
+          "option": "rtc"
+        },
+        {
+          "context": "mandaue-judicialRegion",
+          "option": "region07"
+        },
+        {
+          "context": "mandaue-province",
+          "option": "cebu"
+        },
+        {
+          "context": "mandaue-courtStation",
+          "option": "mandaue-clerk"
+        },
+        {
+          "context": "mandaue-caseCategory",
+          "option": "miscellaneous"
+        },
+        {
+          "context": "mandaue-caseType",
+          "option": "certifying"
+        },
+        {
+          "context": "cert-partyType",
+          "option": "applicant"
+        },
+        {
+          "context": "cert-withFeeExemption",
+          "option": "no"
+        }
+      ],
+      "requirements": [
+        "Number of Pages"
+      ]
     }
   ],
   "coverage": [
     {
       "intent": "register",
-      "reason": "The verified Notary Book Costs route covers only the Mandaue City clerk’s office for an individual without a fee exemption."
+      "reason": "The verified Notary Book Costs route covers only the Mandaue City clerk’s office for an individual without a fee exemption.",
+      "level": "L4"
     },
     {
       "intent": "filing",
-      "reason": "Court and case options have not been verified for case filings."
+      "reason": "Court and case options have not been verified for case filings.",
+      "level": "L1",
+      "listed": {
+        "context": "initial-serviceType",
+        "option": "0"
+      }
     },
     {
       "intent": "motion",
-      "reason": "Court and fee options have not been verified for applications, motions or requests."
+      "reason": "Court and fee options have not been verified for applications, motions or requests.",
+      "level": "L1",
+      "listed": {
+        "context": "initial-serviceType",
+        "option": "1"
+      }
     },
     {
       "intent": "other",
-      "reason": "Other Services includes several transactions. Specify the service and city to check coverage."
+      "reason": "Other Services includes several transactions. Specify the service and city to check coverage.",
+      "level": "L1",
+      "listed": {
+        "context": "initial-serviceType",
+        "option": "2"
+      }
     },
     {
       "intent": "court",
@@ -998,47 +1245,138 @@
     },
     {
       "intent": "certifying",
-      "reason": "This Case Type appeared under Miscellaneous and Other Fees in Mandaue. Its applicability and subsequent screens remain unverified."
+      "reason": "Certification without an archived-record search was traced for an individual without a fee exemption at the Mandaue City clerk’s office.",
+      "level": "L4"
     },
     {
       "intent": "certifying-search",
-      "reason": "This Case Type appeared under Miscellaneous and Other Fees in Mandaue. Its applicability and subsequent screens remain unverified."
+      "reason": "This Case Type appeared under Miscellaneous and Other Fees in Mandaue. Its applicability and subsequent screens remain unverified.",
+      "level": "L2",
+      "navigation": {
+        "prefix": "mandaue-notary-book",
+        "caseType": "certifying-search"
+      }
     },
     {
       "intent": "mediation",
-      "reason": "This Case Type appeared under Miscellaneous and Other Fees in Mandaue. Its applicability and subsequent screens remain unverified."
+      "reason": "This Case Type appeared under Miscellaneous and Other Fees in Mandaue. Its applicability and subsequent screens remain unverified.",
+      "level": "L2",
+      "navigation": {
+        "prefix": "mandaue-notary-book",
+        "caseType": "mediation"
+      }
     },
     {
       "intent": "ncr-book",
-      "reason": "This Case Type appeared under Miscellaneous and Other Fees in Mandaue. Its applicability and subsequent screens remain unverified."
+      "reason": "This Case Type appeared under Miscellaneous and Other Fees in Mandaue. Its applicability and subsequent screens remain unverified.",
+      "level": "L2",
+      "navigation": {
+        "prefix": "mandaue-notary-book",
+        "caseType": "ncr-book"
+      }
     },
     {
       "intent": "non-ncr-book",
-      "reason": "This Case Type appeared under Miscellaneous and Other Fees in Mandaue. Its applicability and subsequent screens remain unverified."
+      "reason": "This Case Type appeared under Miscellaneous and Other Fees in Mandaue. Its applicability and subsequent screens remain unverified.",
+      "level": "L2",
+      "navigation": {
+        "prefix": "mandaue-notary-book",
+        "caseType": "non-ncr-book"
+      }
     },
     {
       "intent": "ex-oficio",
-      "reason": "This Case Type appeared under Miscellaneous and Other Fees in Mandaue. Its applicability and subsequent screens remain unverified."
+      "reason": "This Case Type appeared under Miscellaneous and Other Fees in Mandaue. Its applicability and subsequent screens remain unverified.",
+      "level": "L2",
+      "navigation": {
+        "prefix": "mandaue-notary-book",
+        "caseType": "ex-oficio"
+      }
     },
     {
       "intent": "subpoena",
-      "reason": "This Case Type appeared under Miscellaneous and Other Fees in Mandaue. Its applicability and subsequent screens remain unverified."
+      "reason": "This Case Type appeared under Miscellaneous and Other Fees in Mandaue. Its applicability and subsequent screens remain unverified.",
+      "level": "L2",
+      "navigation": {
+        "prefix": "mandaue-notary-book",
+        "caseType": "subpoena"
+      }
     },
     {
       "intent": "summons",
-      "reason": "This Case Type appeared under Miscellaneous and Other Fees in Mandaue. Its applicability and subsequent screens remain unverified."
+      "reason": "This Case Type appeared under Miscellaneous and Other Fees in Mandaue. Its applicability and subsequent screens remain unverified.",
+      "level": "L2",
+      "navigation": {
+        "prefix": "mandaue-notary-book",
+        "caseType": "summons"
+      }
     },
     {
       "intent": "tsn-after",
-      "reason": "This Case Type appeared under Miscellaneous and Other Fees in Mandaue. Its applicability and subsequent screens remain unverified."
+      "reason": "This Case Type appeared under Miscellaneous and Other Fees in Mandaue. Its applicability and subsequent screens remain unverified.",
+      "level": "L2",
+      "navigation": {
+        "prefix": "mandaue-notary-book",
+        "caseType": "tsn-after"
+      }
     },
     {
       "intent": "tsn-before",
-      "reason": "This Case Type appeared under Miscellaneous and Other Fees in Mandaue. Its applicability and subsequent screens remain unverified."
+      "reason": "This Case Type appeared under Miscellaneous and Other Fees in Mandaue. Its applicability and subsequent screens remain unverified.",
+      "level": "L2",
+      "navigation": {
+        "prefix": "mandaue-notary-book",
+        "caseType": "tsn-before"
+      }
     },
     {
       "intent": "clearance",
       "reason": "The Sandiganbayan FAQ mentions JEPS for clearance requests by email or post. The calculator path has not been observed."
+    },
+    {
+      "intent": "depositions",
+      "reason": "Listed under Miscellaneous and Other Fees in Mandaue. No later screens were verified for this option.",
+      "level": "L2",
+      "navigation": {
+        "prefix": "mandaue-notary-book",
+        "caseType": "depositions"
+      }
+    },
+    {
+      "intent": "inventory",
+      "reason": "Listed under Miscellaneous and Other Fees in Mandaue. No later screens were verified for this option.",
+      "level": "L2",
+      "navigation": {
+        "prefix": "mandaue-notary-book",
+        "caseType": "inventory"
+      }
+    },
+    {
+      "intent": "levy",
+      "reason": "Listed under Miscellaneous and Other Fees in Mandaue. No later screens were verified for this option.",
+      "level": "L2",
+      "navigation": {
+        "prefix": "mandaue-notary-book",
+        "caseType": "levy"
+      }
+    },
+    {
+      "intent": "garnishment",
+      "reason": "Listed under Miscellaneous and Other Fees in Mandaue. No later screens were verified for this option.",
+      "level": "L2",
+      "navigation": {
+        "prefix": "mandaue-notary-book",
+        "caseType": "garnishment"
+      }
+    },
+    {
+      "intent": "publication",
+      "reason": "Listed under Miscellaneous and Other Fees in Mandaue. No later screens were verified for this option.",
+      "level": "L2",
+      "navigation": {
+        "prefix": "mandaue-notary-book",
+        "caseType": "publication"
+      }
     }
   ]
 }

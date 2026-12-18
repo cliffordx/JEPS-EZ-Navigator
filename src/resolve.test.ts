@@ -50,9 +50,9 @@ describe("release catalogue", () => {
   });
   it("records verification separately from enumeration", () => {
     expect(coverageReport(current)).toMatchObject({
-      verifiedRoutes: 1,
-      observedContexts: 11,
-      enumeratedContexts: 9,
+      verifiedRoutes: 2,
+      observedContexts: 13,
+      enumeratedContexts: 11,
     });
   });
   it.each(["asdf qwerty", "commotion", "<script>alert(1)</script>", "  "])(

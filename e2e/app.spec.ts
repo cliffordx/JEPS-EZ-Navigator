@@ -72,3 +72,24 @@ test("seven screens, backtracking and unsupported variants", async ({
   await expect(chart).toHaveCount(0);
   await expect(page.getByText("Route not yet verified")).toBeVisible();
 });
+
+test("certification only describes the page field and uses placeholder totals", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.context().setOffline(true);
+  const choose = (name: string) =>
+    page.getByRole("button", { name, exact: true }).click();
+  await choose("Certifying Copies of Document Fee in Mandaue");
+  await choose("Individual");
+  await choose("No");
+  const steps = page.locator("ol li");
+  await expect(steps).toHaveCount(7);
+  await expect(steps.nth(4)).toContainText("Number of Pages");
+  await expect(steps.nth(5)).toContainText("₱XX.XX");
+  await expect(page.locator("input")).toHaveCount(1);
+  await choose("Mediation fee in Mandaue");
+  await expect(page.locator("section")).toContainText("L2");
+  await expect(page.locator("ol")).toHaveCount(0);
+  await expect(page.locator("section")).not.toContainText("₱XX.XX");
+});

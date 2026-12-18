@@ -1,0 +1,78 @@
+{
+  "source": "https://epayment.judiciary.gov.ph/AssessmentCalculator",
+  "observedAt": "2026-12-18",
+  "method": "Owner operated the calculator. Read-only inspection of navigation controls and summary labels. Date precision only.",
+  "ownerReport": "Other Services and Individual. The selected office was confirmed at Summary. Intermediate court choices use the previously observed Mandaue path.",
+  "screens": [
+    {
+      "step": 1,
+      "title": "Request Details",
+      "selections": {
+        "serviceType": "Other Services",
+        "payorType": "Individual"
+      }
+    },
+    {
+      "step": 2,
+      "title": "Court Details",
+      "selections": {
+        "courtLevel": "Second Level Courts",
+        "courtType": "REGIONAL TRIAL COURT",
+        "judicialRegion": "Region 07",
+        "province": "CEBU",
+        "courtStation": "Office of the Clerk of Court, Mandaue City, Cebu"
+      }
+    },
+    {
+      "step": 3,
+      "title": "Case Details",
+      "selections": {
+        "caseCategory": "Miscellaneous and Other Fees",
+        "caseType": "Certifying Copies of Document Fee - Sec. 7(j)"
+      },
+      "requiredParticulars": true
+    },
+    {
+      "step": 4,
+      "title": "Personal Information",
+      "selections": {
+        "partyType": "Applicant"
+      }
+    },
+    {
+      "step": 5,
+      "title": "Basis of Fees",
+      "selections": {
+        "withFeeExemption": "No"
+      },
+      "requiredAfterNo": [
+        "Number of Pages"
+      ]
+    },
+    {
+      "step": 6,
+      "title": "Assessment",
+      "selections": {},
+      "totalLabel": "TOTAL AMOUNT TO BE PAID",
+      "action": "Proceed to Summary"
+    },
+    {
+      "step": 7,
+      "title": "Summary",
+      "selections": {},
+      "totalLabel": "TOTAL AMOUNT",
+      "stopBefore": "Confirm"
+    }
+  ],
+  "summaryChecks": [
+    "Office of the Clerk of Court, Mandaue City, Cebu",
+    "Certifying Copies of Document Fee - Sec. 7(j)"
+  ],
+  "limits": "The HTML values are local to this form state. Applicant was the sole party option. The page field appeared after No. Yes and the archived search path were not followed. No inputs, totals or payment details retained.",
+  "htmlValues": {
+    "caseCategory": "0",
+    "certifying": "2",
+    "archivedSearch": "3",
+    "applicant": "0"
+  }
+}

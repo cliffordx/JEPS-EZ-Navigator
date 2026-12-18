@@ -57,13 +57,39 @@ export function resolve(
     i += match.words.length - 1;
   }
   const intents = hits.get("intent") ?? new Set<string>();
+  // The ordinary fee must not absorb a request for an archived search.
+  if (
+    intents.has("certifying") &&
+    /\b(archived?|search)\b/.test(tokens.join(" ")) &&
+    d.intents.some((i) => i.id === "certifying-search")
+  ) {
+    if (
+      !/\b(no|without|not)\b.{0,20}\b(archived?|search)\b/.test(
+        tokens.join(" "),
+      )
+    )
+      intents.delete("certifying");
+    intents.add("certifying-search");
+  }
+  if (
+    intents.has("certifying") &&
+    !/\bcertifying copies of document fee\b/.test(tokens.join(" ")) &&
+    d.intents.some((i) => i.id === "certifying-search")
+  )
+    intents.add("certifying-search");
   const places = hits.get("place") ?? new Set<string>();
   let candidates = d.intents.filter((x) => intents.has(x.id)).map(choice);
   let routeIds: string[] = [];
   const steps: string[] = [];
   const evidence = new Set<string>();
+  let level: Catalog["coverage"][number]["level"];
+  const preview: string[] = [];
+  const requirements: string[] = [];
   const result = (status: Status, question: Question | null = null) => ({
     version: d.version,
+    level,
+    preview,
+    requirements,
     status,
     slots,
     candidates,
@@ -102,6 +128,21 @@ export function resolve(
       .map((x) => choice(x.item));
   }
   if (!candidates.length) return result("no_match");
+  if (
+    candidates.length === 2 &&
+    candidates.every((c) =>
+      ["certifying", "certifying-search"].includes(c.id),
+    ) &&
+    !answers.intent
+  )
+    return result("ambiguous", {
+      key: "intent",
+      label: "Does the request include a search for an archived record?",
+      options: [
+        { id: "certifying", label: "No, copies only" },
+        { id: "certifying-search", label: "Yes, include the search" },
+      ],
+    });
   const clarify = fuzzy || candidates.length > 1;
   if (clarify && !answers.intent)
     return result("ambiguous", {
@@ -115,6 +156,43 @@ export function resolve(
   d.intents
     .find((i) => i.id === intent)
     ?.evidence?.forEach((e) => evidence.add(e));
+  const coverage = d.coverage.find((c) => c.intent === intent)!;
+  if (coverage.listed) {
+    const context = d.contexts.find((c) => c.id === coverage.listed!.context)!;
+    evidence.add(context.evidence);
+    level = coverage.level;
+    preview.push(
+      context.label.replace(/\*$/, "") +
+        " → " +
+        context.options.find((o) => o.id === coverage.listed!.option)!.label,
+    );
+    return result("coverage_gap");
+  }
+  if (coverage.navigation) {
+    const nav = coverage.navigation;
+    const prefix = d.routes.find((r) => r.id === nav.prefix)!;
+    if (
+      slots.place?.value !== prefix.place ||
+      (answers.payorType &&
+        answers.payorType !== prefix.selections[1].option) ||
+      tokens.includes("juridical")
+    )
+      return result("coverage_gap");
+    level = coverage.level;
+    for (const selection of prefix.selections) {
+      const c = d.contexts.find((c) => c.id === selection.context)!;
+      const option = c.options.find(
+        (o) =>
+          o.id === (c.field === "caseType" ? nav.caseType : selection.option),
+      )!;
+      preview.push(c.label.replace(/\*$/, "") + " → " + option.label);
+      evidence.add(c.evidence);
+      if (c.field === "caseType") break;
+    }
+    if (nav.source) evidence.add(nav.source);
+    requirements.push(...(nav.requirements ?? []));
+    return result("coverage_gap");
+  }
   let viable = d.routes
     .filter(
       (r) =>
@@ -282,6 +360,8 @@ export function resolve(
       steps.push(context.label + " → " + option.label);
   }
   if (viable[0].route.wizard) {
+    level = coverage.level;
+    requirements.push(...(viable[0].route.requirements ?? []));
     for (const screen of screens) {
       const lines = viable[0].list
         .filter((s) => screen.fields.includes(s.context.field))
@@ -289,6 +369,10 @@ export function resolve(
           ({ context, option }) =>
             context.label.replace(/\*$/, "") + " → " + option.label,
         );
+      if (screen.fields.includes("withFeeExemption")) {
+        for (const field of requirements)
+          lines.push("Enter " + field + " on JEPS (required).");
+      }
       steps.push([screen.title, ...lines, screen.instruction].join("\n"));
     }
   }

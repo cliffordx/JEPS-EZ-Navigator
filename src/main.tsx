@@ -16,6 +16,8 @@ const titles = {
 };
 const examples = [
   "Notarial register book in Mandaue",
+  "Certifying Copies of Document Fee in Mandaue",
+  "Mediation fee in Mandaue",
   "File a civil case",
   "Motion for postponement in Cebu",
 ];
@@ -82,7 +84,8 @@ function App() {
             <>
               <h2>What’s been checked?</h2>
               <p>
-                All seven screens have been checked for Notary Book Costs at the
+                All seven screens have been checked for Notary Book Costs and
+                document certification without an archived-record search at the
                 Mandaue City clerk’s office, for an individual without a fee
                 exemption. Other transactions are still being checked.
               </p>
@@ -93,6 +96,35 @@ function App() {
                 {[intent?.label, place?.label].filter(Boolean).join(" · ")}
               </small>
               <h2>{titles[status]}</h2>
+              {result.level && (
+                <b>
+                  {result.level} ·{" "}
+                  {
+                    {
+                      L1: "Catalogue entry",
+                      L2: "Observed through the Case Type list",
+                      L3: "Requirements identified",
+                      L4: "Verified through Summary",
+                    }[result.level]
+                  }
+                </b>
+              )}
+              {result.preview.length > 0 && (
+                <>
+                  <p>
+                    Observed options only. This does not establish which fee
+                    applies.
+                  </p>
+                  <ul>
+                    {result.preview.map((line) => (
+                      <li key={line}>{line}</li>
+                    ))}
+                  </ul>
+                  {result.requirements.map((line) => (
+                    <p key={line}>{line}</p>
+                  ))}
+                </>
+              )}
               {status === "coverage_gap" && (
                 <p>
                   {data.coverage.find((c) => c.intent === intent?.id)?.reason}{" "}

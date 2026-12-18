@@ -2,9 +2,13 @@
 
 Independent static navigation guide for the Philippine Judiciary Electronic Payment Solution. No transaction submission, fee calculation or legal advice.
 
-**One verified route through Summary.** Try “notarial register book in Mandaue”, then choose Individual and No for fee exemption if those answers apply. The guide maps the seven screens of the [official calculator](https://epayment.judiciary.gov.ph/AssessmentCalculator) through review of the total. Stop before Confirm. Amounts and private details stay on JEPS.
+**Two verified routes through Summary.** Try “notarial register book in Mandaue” or “certified copies in Mandaue”, then choose Individual and No for fee exemption if those answers apply. The guide maps the seven screens of the [official calculator](https://epayment.judiciary.gov.ph/AssessmentCalculator) through review of the total. Stop before Confirm. Amounts and private details stay on JEPS.
 
-The route applies to Notary Book Costs at the Mandaue City Office of the Clerk of Court. The separately listed NCR and non-NCR books, other locations, juridical payors and exemption claims have no verified route here. See [discovery batches](docs/discovery.md) and the [seven-screen observation](data/observations/mandaue.json).
+The routes cover Notary Book Costs and ordinary document certification at the Mandaue City Office of the Clerk of Court. For ordinary certification, Number of Pages is required on JEPS after No. The amount symbol ₱XX.XX is a placeholder only. Archived-record search, the separately listed NCR and non-NCR books, other locations, juridical payors and exemption claims have no verified route here. See [discovery batches](docs/discovery.md) and the [register](data/observations/mandaue.json) and [certification](data/observations/certification.json) traces.
+
+## Research without new transactions
+
+Use [existing dropdown observations](docs/capture.md) and [offline public script inspection](docs/bundles.md). Never use fictitious identities or advance the portal for research. Search and tests run locally. L1 shows a listed option, L2 shows the path to an option, L3 adds supported requirements and L4 covers a full trace to Summary. Only L4 can display the seven-screen guide.
 
 ## Local use
 
@@ -26,7 +30,7 @@ Build runs strict typechecking and the offline Vitest suite (also available via 
 - [Versioned coverage manifest and catalogue](data/catalog.json) and [resolver rules](docs/model.md)
 - [Owner-assisted capture procedure](docs/capture.md) and [architecture decision](docs/architecture.md)
 
-The pure function `resolve(query, answers, dataset)` returns status, intent candidates, compatible route IDs, sourced slots, one question or null, ordered steps, evidence IDs and dataset version. Only `resolved` yields instructions. Other outcomes are `needs_input`, `ambiguous`, `no_match`, `conflict` and `coverage_gap`. Answers are option IDs keyed by question. Start fresh on search. Back removes the last answer.
+The pure function `resolve(query, answers, dataset)` returns status, intent candidates, compatible route IDs, sourced slots, one question or null, ordered steps, evidence level, partial preview, requirements, evidence IDs and dataset version. Only `resolved` yields instructions. Other outcomes are `needs_input`, `ambiguous`, `no_match`, `conflict` and `coverage_gap`. Answers are option IDs keyed by question. Start fresh on search. Back removes the last answer.
 
 ## Licence proposal
 
