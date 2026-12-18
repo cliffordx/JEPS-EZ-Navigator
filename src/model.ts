@@ -1,3 +1,4 @@
+import { screens } from "./wizard";
 import { z } from "zod";
 
 export const normalise = (s: string) =>
@@ -46,7 +47,7 @@ const data = z.strictObject({
       url: z
         .string()
         .regex(/^https:\/\/([a-z0-9-]+\.)*judiciary\.gov\.ph\/[\w./-]*$/),
-      observedAt: z.iso.datetime(),
+      observedAt: z.union([z.iso.datetime(), z.iso.date()]),
       scope: label,
       kind: z.enum(["interface", "documentation"]),
     }),
@@ -62,6 +63,7 @@ const data = z.strictObject({
       parents: z.record(id, id),
       evidence: id,
       complete: z.boolean(),
+      confirmed: id.optional(),
       visible: z.boolean(),
       enabled: z.boolean(),
       required: z.enum(["yes", "no", "unknown"]),
@@ -82,6 +84,8 @@ const data = z.strictObject({
       place: id.nullable(),
       evidence: z.array(id).min(1),
       verified: z.boolean(),
+      wizard: z.literal(true).optional(),
+      confirm: z.array(field).optional(),
       selections: z.array(z.strictObject({ context: id, option: id })).min(1),
     }),
   ),
@@ -159,6 +163,8 @@ export function parseCatalog(raw: unknown): Catalog {
       )
     )
       throw Error("Invalid context " + c.id);
+    if (c.confirmed && !c.options.some((o) => o.id === c.confirmed))
+      throw Error("Unknown observed option");
     unique(c.options.map((o) => o.id));
     unique(c.options.map((o) => o.label));
   }
@@ -183,16 +189,26 @@ export function parseCatalog(raw: unknown): Catalog {
         throw Error("Unreachable selection in " + r.id);
       if (
         r.verified &&
-        (!c.complete ||
+        ((r.wizard
+          ? c.confirmed !== o.id
+          : !c.complete || c.required === "unknown") ||
           !c.visible ||
           !c.enabled ||
-          c.required === "unknown" ||
           !o.enabled ||
           !o.visible)
       )
         throw Error("Unverified selection in " + r.id);
       values[c.field] = o.id;
     }
+    if (r.wizard) {
+      const order = screens.flatMap((screen) => screen.fields);
+      if (
+        !r.place ||
+        order.join() !== Object.keys(values).join() ||
+        r.confirm?.join() !== "payorType,withFeeExemption"
+      )
+        throw Error("Incomplete wizard route");
+    } else if (r.confirm) throw Error("Unexpected wizard conditions");
     predicates.push(JSON.stringify([r.intent, r.place, signature(values)]));
   }
   unique(predicates);

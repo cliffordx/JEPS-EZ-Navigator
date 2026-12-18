@@ -8,8 +8,6 @@ const current = parseCatalog(raw);
 
 describe("release catalogue", () => {
   it.each([
-    ["notarial register book in Mandaue", "register", "mandaue"],
-    ["ｎＯＴＡＲＩＡＬ REGiSTER—book, Mandaue City", "register", "mandaue"],
     ["rtc branch mandaue", "court", "mandaue"],
     ["file a civil case", "filing", undefined],
     ["motion for postponement in Cebu", "motion", "cebu"],
@@ -26,9 +24,9 @@ describe("release catalogue", () => {
     expect(
       resolve("notarial book in Mandaue City, Cebu", {}, current),
     ).toMatchObject({
-      status: "coverage_gap",
+      status: "needs_input",
       slots: { place: { value: "mandaue" } },
-      evidence: ["directory", "faq", "initial"],
+      evidence: expect.arrayContaining(["directory", "mandaue"]),
     });
   });
   it("matches the initial observation except for the two select prompts", () => {
@@ -52,9 +50,9 @@ describe("release catalogue", () => {
   });
   it("records verification separately from enumeration", () => {
     expect(coverageReport(current)).toMatchObject({
-      verifiedRoutes: 0,
-      observedContexts: 2,
-      enumeratedContexts: 2,
+      verifiedRoutes: 1,
+      observedContexts: 11,
+      enumeratedContexts: 9,
     });
   });
   it.each(["asdf qwerty", "commotion", "<script>alert(1)</script>", "  "])(

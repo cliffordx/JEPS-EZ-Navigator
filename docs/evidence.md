@@ -14,19 +14,37 @@ Checked 2026-12-18 UTC. Times record retrieval attempts, including indexed excer
 
 - The [draft README](research/haiku-v0/README.md) distinguishes initial dropdowns from script-derived structure. Its [macro diagram](research/haiku-v0/docs/macro-flow.mmd) colours some later blocks as verified. Public documentation checked here cannot substantiate that colouring, turn internal blocks into visible step numbers or establish a seven-to-nine mapping.
 - The [draft dataset](research/haiku-v0/data/flow.v0.json) treats requiredness, an apparent skip rule and several alias implications as executable assumptions. Even an exact service label would establish only a choice, not which transaction it covers. Treat those dependencies as leads for contextual observation.
-- The [Mandaue example](research/haiku-v0/docs/example-notarial-mandaue.mmd) and [seed fixtures](research/haiku-v0/HANDOFF.md) assume a branch question. Keep the transaction at a coverage gap until the responsible office, service, basis and ordered route are observed together. Do not ask a visitor to choose between speculative categories.
+- The [Mandaue example](research/haiku-v0/docs/example-notarial-mandaue.mmd) and [seed fixtures](research/haiku-v0/HANDOFF.md) assume a branch question. The owner-led trace below established the clerk’s office directly, resolving that question for one path. Do not ask a visitor to choose between speculative categories.
 - The [old console snippet](research/haiku-v0/tools/harvest-dropdowns.js) reads native controls broadly and records limited parent context. Retain it for provenance only. Use the [bounded capture procedure](capture.md) for new observations.
 
-First verify the register purchase path for Mandaue with the owner, including whether a local path exists. Then enumerate one observed service and parent combination at a time. A missing capture never proves that an option is absent.
+Enumerate one observed service and parent combination at a time. A missing capture never proves that an option is absent.
 
 ## Direct interface check and coverage report
 
 At approximately 04:52 UTC on 18 December 2026 a separate local browser inspection of the [Assessment Calculator](https://epayment.judiciary.gov.ph/AssessmentCalculator) reached Request Details without authentication. The accessible tree showed 1/7, both labelled comboboxes and Next. Read-only DOM inspection confirmed two native selects in that order. The [record](../data/observations/request.json) preserves option value attributes and exact text in DOM order. Both controls had nonzero width. Neither control nor any option had a disabled attribute and no option had a hidden attribute. Both initial selections were prompts with value -1. These are observed HTML values, potentially positional, with no claim of stable backend identity. The asterisks are visible. No validation was triggered.
 
-| Batch | Observed | Enumerated | Missing evidence |
-| --- | ---: | ---: | --- |
-| Initial Request Details | 2 lists | 2 lists, 3 services and 2 payor choices | Requiredness and behaviour after changes |
-| Mandaue register purchase | 0 complete routes | 0 downstream lists | Availability, classification, office, basis, ordering and conditions |
-| Case filing, applications/motions/requests, other services | 0 complete routes | 0 downstream lists | Each applicable parent combination and court cascade |
+## Owner-led calculator trace · 18 December 2026
 
-No dropdown was changed. Next is an owner-only transition. Total possible contexts are unknown. The initial lists describe the default state only. Review each service in displayed order after the Mandaue investigation. For each permitted context record relevant service and payor selections, then actual parent choices as encountered. Reconcile changed or missing options separately before adding another context. The evidence does not support nationwide coverage.
+The [sanitised trace](../data/observations/mandaue.json) is transcribed from the owner-led session. Exact times were not recorded for these later screens. The owner reported choosing Other Services and Individual, advancing the form, completing private entries and previously obtaining a register using Notary Book Costs. Browser inspection verified the following visible states at the [calculator](https://epayment.judiciary.gov.ph/AssessmentCalculator).
+
+| Screen | Observed navigation evidence |
+| --- | --- |
+| 1 · Request Details | Both options exist in the initial lists. The selected pair is owner-reported. |
+| 2 · Court Details | Second Level Courts, REGIONAL TRIAL COURT, Region 07, CEBU, Office of the Clerk of Court, Mandaue City, Cebu |
+| 3 · Case Details | Miscellaneous and Other Fees, Notary Book Costs. Two other notary book options were distinct. Required particulars stay on JEPS. |
+| 4 · Personal Information | Applicant was the sole selectable Party Type in this context. |
+| 5 · Basis of Fees | With Fee Exemption showed Yes and No. No was selected. No separate book quantity choice was observed in this state. |
+| 6 · Assessment | Notary Book Costs and a displayed total beside TOTAL AMOUNT TO BE PAID. Proceed to Summary was available. |
+| 7 · Summary | The office, category and case type matched. TOTAL AMOUNT showed a currency value. The trace ended before Confirm. |
+
+The evidence establishes navigation for one path. It does not establish entitlement, delivery, current charges or completed payment. No private field entries, amount values or screenshots are part of the record.
+
+| Batch | Contexts retained | Fully enumerated | Verified routes |
+| --- | ---: | ---: | ---: |
+| Request Details | 2 | 2 | 0 in isolation |
+| Court Details | 5 | 4 | 0 in isolation |
+| Case Details | 2 | 1 | 0 in isolation |
+| Party Type and exemption | 2 | 2 | 0 in isolation |
+| Combined through Summary | 11 | 9 | 1 |
+
+Only the selected station and a subset of Case Types were retained. Missing entries cannot establish absence. [Next discovery batches](discovery.md) distinguish dropdown leads from official documentation. No nationwide denominator is known.

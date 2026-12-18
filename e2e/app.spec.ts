@@ -16,7 +16,7 @@ test("mobile search stays local and withholds unverified steps", async ({
   await input.focus();
   await page.context().setOffline(true);
   await input.fill(
-    "notarial register book in Mandaue <img src=x onerror=evil>",
+    "notary book for non-NCR in Mandaue <img src=x onerror=evil>",
   );
   await input.press("Enter");
   await expect(page.getByText("Route not yet verified")).toBeVisible();
@@ -41,4 +41,34 @@ test("mobile search stays local and withholds unverified steps", async ({
     await page.evaluate(() => localStorage.length + sessionStorage.length),
   ).toBe(0);
   expect(external).toEqual([]);
+});
+
+test("seven screens, backtracking and unsupported variants", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto("/");
+  await page.context().setOffline(true);
+  const choose = (name: string) =>
+    page.getByRole("button", { name, exact: true }).click();
+  await choose("Notarial register book in Mandaue");
+  await choose("Individual");
+  await choose("No");
+  const chart = page.getByRole("list", { name: "Navigation flowchart" });
+  await expect(chart.getByRole("listitem")).toHaveCount(7);
+  await expect(chart).toContainText("Notary Book Costs");
+  await expect(chart).toContainText("Stop here before Confirm");
+  await expect(page.getByRole("button", { name: "Confirm" })).toHaveCount(0);
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(360);
+  await choose("← Back");
+  await choose("Yes");
+  await expect(chart).toHaveCount(0);
+  await expect(page.getByText("Route not yet verified")).toBeVisible();
+  await choose("← Back");
+  await choose("← Back");
+  await choose("Juridical");
+  await expect(chart).toHaveCount(0);
+  await expect(page.getByText("Route not yet verified")).toBeVisible();
 });

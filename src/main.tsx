@@ -82,8 +82,9 @@ function App() {
             <>
               <h2>What’s been checked?</h2>
               <p>
-                The first screen of the Assessment Calculator has been checked.
-                No complete payment route has been verified yet.
+                All seven screens have been checked for Notary Book Costs at the
+                Mandaue City clerk’s office, for an individual without a fee
+                exemption. Other transactions are still being checked.
               </p>
             </>
           ) : (
@@ -120,11 +121,33 @@ function App() {
                 </fieldset>
               )}
               {steps.length > 0 && (
-                <ol aria-label="Navigation flowchart">
-                  {steps.map((step, i) => (
-                    <li key={i}>{step}</li>
-                  ))}
-                </ol>
+                <>
+                  <p>
+                    Open the{" "}
+                    <a
+                      href="https://epayment.judiciary.gov.ph/AssessmentCalculator"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Assessment Calculator ↗
+                    </a>{" "}
+                    and follow these screens. Enter private details only on
+                    JEPS.
+                  </p>
+                  <ol aria-label="Navigation flowchart">
+                    {steps.map((step, i) => {
+                      const [title, ...lines] = step.split("\n");
+                      return (
+                        <li key={i}>
+                          <strong>{title}</strong>
+                          {lines.map((line) => (
+                            <div key={line}>{line}</div>
+                          ))}
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </>
               )}
               {data.evidence
                 .filter((e) => result.evidence.includes(e.id))

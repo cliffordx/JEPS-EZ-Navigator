@@ -129,10 +129,12 @@ ol {
 ol li {
   border: 2px solid teal;
   border-radius: 10px;
-  padding: 12px;
+  padding: 18px;
   margin: 40px auto;
   position: relative;
-  max-width: 420px;
+  max-width: 580px;
+  text-align: left;
+  overflow-wrap: anywhere;
   background: #eff9f6;
 }
 ol li + li:before {
@@ -155,4 +157,25 @@ ol li + li:before {
   main {
     margin: 32px auto;
   }
+}
+fieldset {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+}
+legend {
+  padding: 0;
+  margin-bottom: 10px;
+}
+ol li strong {
+  font-size: 1.15rem;
+  color: #086056;
+}
+ol li div {
+  margin-top: 6px;
+}
+ol li div:last-child {
+  margin-top: 12px;
+  border-top: 1px solid #c4dfdb;
+  padding-top: 8px;
 }

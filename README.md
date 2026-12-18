@@ -2,7 +2,9 @@
 
 Independent static navigation guide for the Philippine Judiciary Electronic Payment Solution. No transaction submission, fee calculation or legal advice.
 
-**Research preview · zero verified routes.** Try “notarial register book in Mandaue”. The guide recognises the transaction and city and returns `coverage_gap`. No applicable service or local payment path has been established. Check the [official calculator](https://epayment.judiciary.gov.ph/AssessmentCalculator) for current options.
+**One verified route through Summary.** Try “notarial register book in Mandaue”, then choose Individual and No for fee exemption if those answers apply. The guide maps the seven screens of the [official calculator](https://epayment.judiciary.gov.ph/AssessmentCalculator) through review of the total. Stop before Confirm. Amounts and private details stay on JEPS.
+
+The route applies to Notary Book Costs at the Mandaue City Office of the Clerk of Court. The separately listed NCR and non-NCR books, other locations, juridical payors and exemption claims have no verified route here. See [discovery batches](docs/discovery.md) and the [seven-screen observation](data/observations/mandaue.json).
 
 ## Local use
 

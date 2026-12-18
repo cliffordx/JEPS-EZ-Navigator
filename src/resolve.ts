@@ -1,3 +1,4 @@
+import { screens } from "./wizard";
 import { normalise, type Catalog } from "./model";
 
 type Choice = { id: string; label: string };
@@ -133,8 +134,50 @@ export function resolve(
       }),
     }));
   if (!viable.length) return result("coverage_gap");
-  for (const [key, value] of Object.entries(answers)) {
+  if (answers.place === "elsewhere") return result("coverage_gap");
+  const selections: Record<string, string> = { ...answers };
+  if (viable.every((x) => x.route.wizard)) {
+    const phrase = tokens.join(" ");
+    const payors = phrase.match(/\b(individual|juridical)\b/g) ?? [];
+    const exemptions =
+      phrase.match(
+        /\b(?:without (?:a )?fee exemption|no fee exemption|with (?:a )?fee exemption|claiming (?:a )?fee exemption)\b/g,
+      ) ?? [];
+    const signals: Record<string, string[]> = {
+      payorType: payors,
+      withFeeExemption: exemptions.map((x) =>
+        /^(without|no)/.test(x) ? "no" : "yes",
+      ),
+    };
+    for (const [key, labels] of Object.entries(signals)) {
+      if (!labels.length) continue;
+      if (new Set(labels).size > 1 || /\b(?:not|never|except)\b/.test(phrase))
+        return result("conflict");
+      const matches = viable.flatMap((v) =>
+        v.list
+          .filter((s) => s.context.field === key)
+          .flatMap((s) =>
+            s.context.options.filter((o) => normalise(o.label) === labels[0]),
+          ),
+      );
+      if (!matches.length || matches.some((o) => o.id !== matches[0].id))
+        return result("coverage_gap");
+      if (answers[key] && answers[key] !== matches[0].id)
+        return result("conflict");
+      selections[key] = matches[0].id;
+    }
+  }
+  for (const [key, value] of Object.entries(selections)) {
     if (key === "intent") continue;
+    const knownAlternative = viable.some(
+      (v) =>
+        v.route.confirm?.some((f) => f === key) &&
+        v.list.some(
+          (s) =>
+            s.context.field === key &&
+            s.context.options.some((o) => o.id === value),
+        ),
+    );
     viable = viable.filter(({ list, route }) =>
       key === "place"
         ? route.place === value
@@ -143,8 +186,9 @@ export function resolve(
               context.field === key && option.id === value,
           ),
     );
-    if (!viable.length) return result("conflict");
-    slots[key] = { value, source: "answer" };
+    if (!viable.length)
+      return result(knownAlternative ? "coverage_gap" : "conflict");
+    slots[key] = { value, source: answers[key] ? "answer" : "query" };
   }
   routeIds = viable.map((x) => x.route.id);
   for (const { route, list } of viable) {
@@ -152,6 +196,42 @@ export function resolve(
     list.forEach((s) => evidence.add(s.context.evidence));
   }
   if (viable.some((x) => !x.route.verified)) return result("coverage_gap");
+  // A sole observed path still depends on user circumstances. An unobserved
+  // alternative is a coverage gap, not an invalid JEPS choice.
+  if (viable.length === 1 && viable[0].route.wizard) {
+    const { route, list } = viable[0];
+    if (
+      Object.keys(answers).some(
+        (k) => !["intent", "place", ...route.confirm!].includes(k),
+      )
+    )
+      return result("conflict");
+    if (slots.place?.value !== route.place && !answers.place) {
+      const place = d.places.find((p) => p.id === route.place)!;
+      return result("needs_input", {
+        key: "place",
+        label: "Which location do you need?",
+        options: [choice(place), { id: "elsewhere", label: "Somewhere else" }],
+      });
+    }
+
+    for (const key of route.confirm!) {
+      const { context } = list.find((s) => s.context.field === key)!;
+      const options = context.options
+        .filter((o) => o.visible && o.enabled)
+        .map(choice);
+      if (!slots[key]) {
+        return result("needs_input", {
+          key,
+          label:
+            key === "payorType"
+              ? "Which payor type applies?"
+              : "Are you claiming a fee exemption?",
+          options,
+        });
+      }
+    }
+  }
   const questions: { question: Question; score: number }[] = [];
   function partition(key: string, label: string, values: Choice[]) {
     const counts = new Map<string, number>();
@@ -198,7 +278,19 @@ export function resolve(
     return result("coverage_gap");
   for (const { context, option } of viable[0].list) {
     slots[context.field] ??= { value: option.id, source: "route" };
-    steps.push(context.label + " → " + option.label);
+    if (!viable[0].route.wizard)
+      steps.push(context.label + " → " + option.label);
+  }
+  if (viable[0].route.wizard) {
+    for (const screen of screens) {
+      const lines = viable[0].list
+        .filter((s) => screen.fields.includes(s.context.field))
+        .map(
+          ({ context, option }) =>
+            context.label.replace(/\*$/, "") + " → " + option.label,
+        );
+      steps.push([screen.title, ...lines, screen.instruction].join("\n"));
+    }
   }
   return result("resolved");
 }
