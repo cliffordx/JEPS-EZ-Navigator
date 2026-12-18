@@ -1,0 +1,201 @@
+{
+  "version": "0.1.0",
+  "evidence": [
+    {
+      "id": "faq",
+      "kind": "documentation",
+      "url": "https://sc.judiciary.gov.ph/faq/",
+      "observedAt": "2026-12-18T04:49:00Z",
+      "scope": "Supreme Court FAQ on notarial books. No local JEPS route established."
+    },
+    {
+      "id": "directory",
+      "kind": "documentation",
+      "url": "https://sc.judiciary.gov.ph/cebu-regional-trial-court-rtc-branch-28-mandaue-city/",
+      "observedAt": "2026-12-18T04:50:00Z",
+      "scope": "Supreme Court directory excerpt linking Mandaue to Cebu. Geography only."
+    },
+    {
+      "id": "initial",
+      "kind": "interface",
+      "url": "https://epayment.judiciary.gov.ph/AssessmentCalculator",
+      "observedAt": "2026-12-18T04:52:00Z",
+      "scope": "Request Details (1/7). Initial dropdowns only."
+    }
+  ],
+  "intents": [
+    {
+      "id": "register",
+      "evidence": ["faq", "initial"],
+      "label": "Notarial register book",
+      "aliases": [
+        "notarial register book",
+        "notarial register",
+        "notarial book",
+        "notarial reg"
+      ]
+    },
+    {
+      "id": "filing",
+      "label": "Case filing",
+      "aliases": [
+        "file case",
+        "file a case",
+        "filing a case",
+        "civil case",
+        "criminal case",
+        "supplemental pleadings"
+      ],
+      "evidence": ["initial"]
+    },
+    {
+      "id": "motion",
+      "label": "Application, motion or request",
+      "aliases": [
+        "motion",
+        "application",
+        "motions",
+        "requests",
+        "petition for notary",
+        "notary commission"
+      ],
+      "evidence": ["initial"]
+    },
+    {
+      "id": "other",
+      "label": "Other services",
+      "aliases": ["other services"],
+      "evidence": ["initial"]
+    },
+    {
+      "id": "court",
+      "label": "Court enquiry",
+      "aliases": [
+        "rtc",
+        "rtc branch",
+        "regional trial court",
+        "mtc",
+        "mtcc",
+        "metc",
+        "mctc",
+        "municipal court"
+      ],
+      "evidence": ["initial"]
+    }
+  ],
+  "places": [
+    {
+      "id": "mandaue",
+      "area": "cebu",
+      "evidence": ["directory"],
+      "label": "Mandaue",
+      "aliases": ["mandaue", "mandaue city"]
+    },
+    {
+      "id": "cebu-city",
+      "label": "Cebu City",
+      "aliases": ["cebu city"]
+    },
+    {
+      "id": "cebu",
+      "label": "Cebu",
+      "aliases": ["cebu"]
+    },
+    {
+      "id": "manila",
+      "label": "Manila",
+      "aliases": ["manila", "city of manila"]
+    }
+  ],
+  "fields": [
+    {
+      "id": "serviceType",
+      "dependsOn": []
+    },
+    {
+      "id": "payorType",
+      "dependsOn": []
+    }
+  ],
+  "contexts": [
+    {
+      "id": "initial-serviceType",
+      "field": "serviceType",
+      "label": "Service Type*",
+      "parents": {},
+      "evidence": "initial",
+      "complete": true,
+      "visible": true,
+      "enabled": true,
+      "required": "unknown",
+      "options": [
+        {
+          "id": "0",
+          "label": "File Case, Supplemental Pleadings, and Answers",
+          "visible": true,
+          "enabled": true
+        },
+        {
+          "id": "1",
+          "label": "Filing of Applications, Motions, or Requests",
+          "visible": true,
+          "enabled": true
+        },
+        {
+          "id": "2",
+          "label": "Other Services",
+          "visible": true,
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "initial-payorType",
+      "field": "payorType",
+      "label": "Payor Type*",
+      "parents": {},
+      "evidence": "initial",
+      "complete": true,
+      "visible": true,
+      "enabled": true,
+      "required": "unknown",
+      "options": [
+        {
+          "id": "0",
+          "label": "Individual",
+          "visible": true,
+          "enabled": true
+        },
+        {
+          "id": "1",
+          "label": "Juridical",
+          "visible": true,
+          "enabled": true
+        }
+      ]
+    }
+  ],
+  "routes": [],
+  "coverage": [
+    {
+      "intent": "register",
+      "reason": "The service, court office and fee basis for a notarial register book in Mandaue remain unverified."
+    },
+    {
+      "intent": "filing",
+      "reason": "Court and case options have not been verified for case filings."
+    },
+    {
+      "intent": "motion",
+      "reason": "Court and fee options have not been verified for applications, motions or requests."
+    },
+    {
+      "intent": "other",
+      "reason": "The available services and their court dependencies remain unverified."
+    },
+    {
+      "intent": "court",
+      "reason": "No court or station list has been verified."
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: auto;
+  width: min(92%, 1060px);
+  color: #153434;
+  background: #faf9f4;
+  font: 17px/1.55 system-ui;
+}
+header,
+footer {
+  padding: 24px 0;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #ccd6ce;
+}
+.mark {
+  display: inline-block;
+  background: #11645a;
+  color: white;
+  padding: 3px 11px;
+  border-radius: 9px;
+  margin-right: 6px;
+}
+a,
+small {
+  color: #086056;
+  font-weight: 600;
+}
+small {
+  letter-spacing: 0.07em;
+}
+main {
+  max-width: 810px;
+  margin: 7vh auto;
+}
+h1,
+h2 {
+  font: normal clamp(2.6rem, 6vw, 4rem)/1.06 Georgia;
+  margin: 14px 0;
+  letter-spacing: -0.035em;
+}
+h2 {
+  font-size: 2rem;
+}
+p,
+footer {
+  color: #476060;
+}
+form {
+  display: flex;
+  background: white;
+  border: 1px solid #789591;
+  padding: 7px;
+  border-radius: 14px;
+  margin: 26px 0 12px;
+}
+input,
+button {
+  font: inherit;
+  border: none;
+  border-radius: 9px;
+  padding: 13px;
+}
+input {
+  flex: 1;
+  min-width: 0;
+}
+button {
+  background: #09645a;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+  margin: 2px;
+}
+button:disabled {
+  background: #567372;
+}
+button:hover {
+  filter: brightness(0.9);
+}
+:focus-visible {
+  outline: 3px solid #c86513;
+  outline-offset: 2px;
+}
+.examples button,
+.actions button {
+  font-size: 0.86rem;
+  padding: 8px 12px;
+  background: #e5eee9;
+  color: #11534d;
+  font-weight: 500;
+}
+section {
+  margin: 36px 0 16px;
+  padding: clamp(16px, 4vw, 32px);
+  background: white;
+  border: 1px solid #d4ded9;
+  border-radius: 16px;
+}
+section > :first-child {
+  margin-top: 0;
+}
+section > :last-child {
+  margin-bottom: 0;
+}
+details,
+footer,
+.source,
+header a {
+  font-size: 0.9rem;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+footer {
+  border-top: 1px solid #ccd6ce;
+}
+ol {
+  padding: 0;
+  list-style-position: inside;
+  text-align: center;
+}
+ol li {
+  border: 2px solid teal;
+  border-radius: 10px;
+  padding: 12px;
+  margin: 40px auto;
+  position: relative;
+  max-width: 420px;
+  background: #eff9f6;
+}
+ol li + li:before {
+  content: "↓";
+  position: absolute;
+  left: 50%;
+  top: -43px;
+  font-size: 24px;
+}
+@media (max-width: 560px) {
+  form {
+    flex-direction: column;
+  }
+  header {
+    font-size: 14px;
+  }
+  .mark {
+    display: none;
+  }
+  main {
+    margin: 32px auto;
+  }
+}

@@ -1,0 +1,44 @@
+import { test, expect } from "@playwright/test";
+test("mobile search stays local and withholds unverified steps", async ({
+  page,
+  baseURL,
+}) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  const external: string[] = [];
+  await page.route("**/*", (route) => {
+    if (new URL(route.request().url()).origin === baseURL)
+      return route.continue();
+    external.push(route.request().url());
+    return route.abort();
+  });
+  await page.goto("/");
+  const input = page.getByRole("textbox");
+  await input.focus();
+  await page.context().setOffline(true);
+  await input.fill(
+    "notarial register book in Mandaue <img src=x onerror=evil>",
+  );
+  await input.press("Enter");
+  await expect(page.getByText("Route not yet verified")).toBeVisible();
+  await expect(page.locator("ol,img,fieldset")).toHaveCount(0);
+  await expect(page.locator("section")).toContainText("Mandaue");
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(360);
+  await page.getByText("Edit search").click();
+  await expect(input).toBeFocused();
+  await input.fill("motion or civil case");
+  await input.press("Enter");
+  await page.getByRole("button", { name: "Case filing", exact: true }).click();
+  await expect(page.locator("section")).toContainText("case filings");
+  await page.getByText("← Back").click();
+  await expect(
+    page.getByRole("group", { name: "Which transaction do you mean?" }),
+  ).toBeVisible();
+  await page.getByText("Reset", { exact: true }).click();
+  await expect(input).toHaveValue("");
+  expect(
+    await page.evaluate(() => localStorage.length + sessionStorage.length),
+  ).toBe(0);
+  expect(external).toEqual([]);
+});
