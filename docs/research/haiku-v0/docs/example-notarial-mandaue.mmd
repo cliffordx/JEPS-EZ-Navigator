@@ -1,0 +1,20 @@
+flowchart TD
+    Q["Query: notarial register book in Mandaue"] --> R{"Status: needs_input"}
+    R --> Q1{"Q1: Which service type?<br/>(notarial basis not yet confirmed)"}
+    Q1 -->|"File Case"| P1["Step 1 pre-fill: serviceType"]
+    Q1 -->|"Applications / Motions"| P1
+    Q1 -->|"Other Services"| P1
+    P1 --> Q2{"Q2: Payor type?<br/>Individual / Juridical"}
+    Q2 --> A2["Step 2 pre-fill: Court level = RTC<br/>Judicial region = Region VII (implied)<br/>Province = Cebu (implied by Mandaue)"]
+    A2 --> Q3{"Q3: Which RTC branch in Mandaue?<br/>(list comes from harvested dataset)"}
+    Q3 --> A3["Step 2: Court station = chosen branch"]
+    A3 --> Q4{"Q4: Basis of fees?<br/>(options depend on service type)"}
+    Q4 --> A4["Step 5: Basis = notarial register book"]
+    A4 --> Q5{"Q5: Fee exemption? Yes / No"}
+    Q5 --> A5["Step 5 done. Form continues at Step 6 (server-side assessment)"]
+    A5 --> Q6{"Q6 (optional): Payment mode?<br/>Cheque / Online banking / Cash / LBP"}
+
+    classDef ask fill:#fff8e1,stroke:#f9a825
+    classDef pre fill:#e3f2fd,stroke:#1565c0
+    class Q1,Q2,Q3,Q4,Q5,Q6 ask
+    class P1,A2,A3,A4,A5 pre

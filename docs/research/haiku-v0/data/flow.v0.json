@@ -1,0 +1,123 @@
+{
+  "meta": {
+    "name": "jeps-navigator flow",
+    "version": "0.1.0-draft",
+    "site": "https://epayment.judiciary.gov.ph/",
+    "lastVerified": "2026-12-18",
+    "verifiedFrom": [
+      "Dashboard and AssessmentCalculator pages (text and DOM, read-only)",
+      "Public OutSystems script bundles: JPayPublic_CW.RequestBlocks.Step1..Step9, Step2_CourtDetails, Step7_Summary, PaymentMode_Cash, PaymentMode_LBP",
+      "Dropdown options on Step 1 only"
+    ],
+    "notVerified": [
+      "Option lists for court level, court type, region, province, station, case category/type, and basis of fees (server-driven; not in bundles)",
+      "Whether the notarial register book is billed under 'Other Services' or 'Filing of Applications, Motions, or Requests'",
+      "Mapping of the wizard counter (1/7) to the Step1..Step9 blocks",
+      "Fee amounts. The app must never store or compute amounts."
+    ],
+    "status": "draft: structure verified, option values pending harvest"
+  },
+
+  "enums": {
+    "serviceType": [
+      { "id": "file_case", "label": "File Case, Supplemental Pleadings, and Answers" },
+      { "id": "applications", "label": "Filing of Applications, Motions, or Requests" },
+      { "id": "other_services", "label": "Other Services" }
+    ],
+    "payorType": [
+      { "id": "individual", "label": "Individual" },
+      { "id": "juridical", "label": "Juridical" }
+    ],
+    "paymentMode": [
+      { "id": "cheque", "label": "Cheque", "bundle": "Step9_Payment_Cheque" },
+      { "id": "online_banking", "label": "Online Banking", "bundle": "Step9_Payment_OnlineBanking" },
+      { "id": "cash", "label": "Cash", "bundle": "PaymentMode_Cash" },
+      { "id": "lbp", "label": "LBP", "bundle": "PaymentMode_LBP" }
+    ]
+  },
+
+  "slots": {
+    "serviceType":      { "step": "S1", "type": "enum", "enum": "serviceType", "required": true,  "askOrder": 1 },
+    "payorType":        { "step": "S1", "type": "enum", "enum": "payorType",   "required": true,  "askOrder": 2 },
+
+    "courtLevel":       { "step": "S2", "type": "enum", "source": "GetCourtLevels", "required": true, "values": "TODO harvest", "askOrder": 3 },
+    "courtType":        { "step": "S2", "type": "enum", "source": "DropdownCourtType", "dependsOn": ["courtLevel"], "required": true, "values": "TODO harvest" },
+    "judicialRegion":   { "step": "S2", "type": "enum", "source": "GetJudicialRegionsByCourt", "dependsOn": ["courtLevel", "courtType"], "required": true, "values": "TODO harvest" },
+    "province":         { "step": "S2", "type": "enum", "source": "GetCodeProvincesByJudicialRegionId", "dependsOn": ["judicialRegion"], "required": true, "values": "TODO harvest" },
+    "courtStation":     { "step": "S2", "type": "enum", "source": "GetCourtOfficesByCourt / GetCourtsByCourtLevel", "dependsOn": ["province", "courtLevel"], "required": true, "values": "TODO harvest", "note": "Branch or station, e.g. the RTC branch in Mandaue" },
+
+    "caseCategory":     { "step": "S3", "type": "enum", "required": "conditional", "dependsOn": ["serviceType"], "values": "TODO harvest" },
+    "caseType":         { "step": "S3", "type": "enum", "required": "conditional", "dependsOn": ["caseCategory"], "values": "TODO harvest" },
+    "caseNo":           { "step": "S3", "type": "text", "label": "Case No/ Roll/ MCLE /Applicant ID", "required": "conditional" },
+    "caseTitle":        { "step": "S3", "type": "text", "label": "Case Title/Particulars", "required": "conditional" },
+
+    "partyType":        { "step": "S4", "type": "enum", "required": true, "values": "TODO harvest" },
+    "numberOfRespondents": { "step": "S4", "type": "integer", "required": "conditional" },
+
+    "basisOfFees":      { "step": "S5", "type": "enum", "source": "Step5 'Basis of Fees' dropdown", "dependsOn": ["serviceType", "caseType"], "required": true, "values": "TODO harvest, per serviceType", "askOrder": 4 },
+    "withFeeExemption": { "step": "S5", "type": "enum", "required": true, "values": "TODO harvest" },
+
+    "paymentMode":      { "step": "S9", "type": "enum", "enum": "paymentMode", "required": true }
+  },
+
+  "aliases": [
+    { "match": ["notarial register", "notarial register book", "notarial book", "notarial reg", "notarial"], "slot": "basisOfFees", "value": "notarial_register", "status": "unverified: which serviceType carries it" },
+    { "match": ["rtc", "regional trial court", "rtc branch"], "slot": "courtLevel", "value": "regional_trial_court", "status": "unverified label" },
+    { "match": ["mtc", "mtcc", "mtc", "metc", "mctc", "municipal court"], "slot": "courtLevel", "value": "first_level", "status": "unverified label" },
+    { "match": ["mandaue", "mandaue city"], "slot": "province", "value": "Cebu", "implies": { "judicialRegion": "Region VII" }, "status": "geography: Mandaue City is in Cebu, Region VII" },
+    { "match": ["cebu", "cebu city"], "slot": "province", "value": "Cebu", "implies": { "judicialRegion": "Region VII" }, "status": "geography" },
+    { "match": ["file case", "filing a case", "civil case", "criminal case"], "slot": "serviceType", "value": "file_case", "status": "verified label" },
+    { "match": ["motion", "application", "petition for notary", "notary commission"], "slot": "serviceType", "value": "applications", "status": "verified label, category-level" },
+    { "match": ["individual", "myself", "personal"], "slot": "payorType", "value": "individual" },
+    { "match": ["juridical", "company", "corporation", "firm", "juridical person"], "slot": "payorType", "value": "juridical" }
+  ],
+
+  "steps": [
+    { "id": "S1", "title": "Request Details", "fields": ["serviceType", "payorType"], "next": "S2" },
+    { "id": "S2", "title": "Court Details", "fields": ["courtLevel", "courtType", "judicialRegion", "province", "courtStation"], "next": "S3", "cascade": "courtLevel > courtType > judicialRegion > province > courtStation" },
+    { "id": "S3", "title": "Case Details", "fields": ["caseCategory", "caseType", "caseNo", "caseTitle"], "next": "S4", "skipIf": "serviceType == other_services AND no caseType required" },
+    { "id": "S4", "title": "Personal Information", "fields": ["partyType", "numberOfRespondents"], "next": "S5" },
+    { "id": "S5", "title": "Basis of Fees", "fields": ["basisOfFees", "withFeeExemption"], "next": "S6", "note": "Conditional required fields appear here" },
+    { "id": "S6", "title": "Assessment", "fields": [], "next": "S7", "note": "Server-side. Not user input." },
+    { "id": "S7", "title": "Summary", "fields": [], "next": "S8", "note": "Shows OTP, captcha, and confirm popups" },
+    { "id": "S8", "title": "Assessment Details", "fields": [], "next": "S9" },
+    { "id": "S9", "title": "Payment", "fields": ["paymentMode"], "next": null, "note": "Cheque or online banking; Cash and LBP are also bundled" }
+  ],
+
+  "resolution": {
+    "principle": "Deterministic. Same query plus same dataset always gives the same output. No model in the resolution path.",
+    "statuses": {
+      "needs_input": "One or more required slots are empty. Return questions in askOrder.",
+      "resolved": "All slots for the target are filled and valid. Return the ordered path.",
+      "ambiguous": "A query term maps to several slot values. Ask the user to pick one.",
+      "no_match": "Nothing matched the alias table. Show the list of known steps."
+    },
+    "ruleOrder": [
+      "1. Normalise the query: lowercase, strip punctuation, collapse whitespace.",
+      "2. Match the longest alias first, so 'notarial register book' beats 'notarial'.",
+      "3. Apply implied slots (for example Mandaue implies Cebu and Region VII).",
+      "4. Validate each slot against its enum or harvested option list.",
+      "5. Walk the steps in order and collect unfilled required slots that the target path needs.",
+      "6. Emit status, questions in askOrder, and the Mermaid path."
+    ]
+  },
+
+  "examples": [
+    {
+      "query": "I want to pay for notarial register book in Mandaue",
+      "expectedStatus": "needs_input",
+      "matched": {
+        "basisOfFees": "notarial_register (unverified serviceType)",
+        "province": "Cebu",
+        "judicialRegion": "Region VII"
+      },
+      "questions": [
+        { "slot": "serviceType", "why": "The notarial register basis lives under one service type. Confirm which." },
+        { "slot": "courtLevel", "why": "Confirm RTC (you said RTC, so this is likely pre-filled)." },
+        { "slot": "courtStation", "why": "Which RTC branch in Mandaue." },
+        { "slot": "payorType", "why": "Individual or juridical." },
+        { "slot": "paymentMode", "why": "Asked at the end, only if you want the payment steps." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "source": "https://epayment.judiciary.gov.ph/AssessmentCalculator",
+  "observedAt": "2026-12-18T04:52:00Z",
+  "screen": "Request Details",
+  "counter": "1/7",
+  "parents": {},
+  "controls": [
+    {
+      "field": "serviceType",
+      "label": "Service Type*",
+      "visible": true,
+      "enabled": true,
+      "options": [
+        ["-1", "Select Service Type"],
+        ["0", "File Case, Supplemental Pleadings, and Answers"],
+        ["1", "Filing of Applications, Motions, or Requests"],
+        ["2", "Other Services"]
+      ]
+    },
+    {
+      "field": "payorType",
+      "label": "Payor Type*",
+      "visible": true,
+      "enabled": true,
+      "options": [
+        ["-1", "Select Payor Type"],
+        ["0", "Individual"],
+        ["1", "Juridical"]
+      ]
+    }
+  ]
+}

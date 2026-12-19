@@ -1,0 +1,69 @@
+{
+  "source": "https://epayment.judiciary.gov.ph/AssessmentCalculator",
+  "observedAt": "2026-12-18",
+  "method": "Owner operated the calculator. Read-only inspection of navigation controls and summary labels. Date precision only.",
+  "ownerReport": "Other Services and Individual selected on screen 1. The owner identified Notary Book Costs from a previous Mandaue purchase.",
+  "screens": [
+    {
+      "step": 1,
+      "title": "Request Details",
+      "selections": {
+        "serviceType": "Other Services",
+        "payorType": "Individual"
+      }
+    },
+    {
+      "step": 2,
+      "title": "Court Details",
+      "selections": {
+        "courtLevel": "Second Level Courts",
+        "courtType": "REGIONAL TRIAL COURT",
+        "judicialRegion": "Region 07",
+        "province": "CEBU",
+        "courtStation": "Office of the Clerk of Court, Mandaue City, Cebu"
+      }
+    },
+    {
+      "step": 3,
+      "title": "Case Details",
+      "selections": {
+        "caseCategory": "Miscellaneous and Other Fees",
+        "caseType": "Notary Book Costs"
+      }
+    },
+    {
+      "step": 4,
+      "title": "Personal Information",
+      "selections": {
+        "partyType": "Applicant"
+      }
+    },
+    {
+      "step": 5,
+      "title": "Basis of Fees",
+      "selections": {
+        "withFeeExemption": "No"
+      }
+    },
+    {
+      "step": 6,
+      "title": "Assessment",
+      "selections": {},
+      "totalLabel": "TOTAL AMOUNT TO BE PAID",
+      "action": "Proceed to Summary"
+    },
+    {
+      "step": 7,
+      "title": "Summary",
+      "selections": {},
+      "totalLabel": "TOTAL AMOUNT",
+      "stopBefore": "Confirm"
+    }
+  ],
+  "summaryChecks": [
+    "Office of the Clerk of Court, Mandaue City, Cebu",
+    "Miscellaneous and Other Fees",
+    "Notary Book Costs"
+  ],
+  "limits": "Only the selected station and a sample of the Case Type list are retained. Option keys after Court Level are local identifiers. No private entries or amounts retained. No payment initiated."
+}

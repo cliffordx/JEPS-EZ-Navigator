@@ -1,0 +1,17 @@
+/handoff
+
+.DS_Store
+node_modules/
+dist/
+test-results/
+playwright-report/
+.omx/
+.env*
+*.har
+*.log
+*.png
+*.jpg
+.local/
+captures/
+*profile*/
+*storageState*

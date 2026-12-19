@@ -1,0 +1,16 @@
+flowchart TD
+    D["Dashboard<br/>epayment.judiciary.gov.ph"] --> C["Assessment Calculator"]
+    C --> S1["Step 1: Request Details<br/>Service type, Payor type"]
+    S1 --> S2["Step 2: Court Details<br/>Court level > Court type > Judicial region > Province > Station"]
+    S2 --> S3["Step 3: Case Details<br/>Category, Case type, Case no, Title"]
+    S3 --> S4["Step 4: Personal Information<br/>Party type, Respondents"]
+    S4 --> S5["Step 5: Basis of Fees<br/>Basis, Fee exemption"]
+    S5 --> S6["Step 6: Assessment<br/>server-side"]
+    S6 --> S7["Step 7: Summary<br/>OTP, captcha, confirm"]
+    S7 --> S8["Step 8: Assessment Details"]
+    S8 --> S9["Step 9: Payment<br/>Cheque or Online banking"]
+
+    classDef verified fill:#e8f5e9,stroke:#2e7d32
+    classDef unverified fill:#fff8e1,stroke:#f9a825,stroke-dasharray: 4 3
+    class D,C,S1,S2,S4,S5,S9 verified
+    class S3,S6,S7,S8 unverified
