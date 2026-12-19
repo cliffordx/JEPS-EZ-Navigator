@@ -1,0 +1,1420 @@
+{
+  "reviewedOn": "2026-12-18",
+  "method": "All files read as text offline. Marker counts are leads only. No source executed.",
+  "files": [
+    {
+      "file": "InputMaskReact.InputMaskAuxFunctions_min.js",
+      "sha256": "4c05cceaf7be175becebcabe39277fc45972aa71da6956b2ae293e825c96c77f",
+      "bytes": 3610,
+      "lines": 1,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "InputMaskReact.InputMaskReactFlow.MaskText.mvc.js",
+      "sha256": "d9b641277384471a44d6faddf6e178ed6d3db5dc5890f7fe571dd22cdc091b65",
+      "bytes": 14050,
+      "lines": 346,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "InputMaskReact.controller.js",
+      "sha256": "28097f4fbc38b14e9a50b2f5d4b61a38f713bdcb72ae0ff994b4f777f9358bee",
+      "bytes": 8711,
+      "lines": 175,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "InputMaskReact.inputmask_min.js",
+      "sha256": "99a16e5eb5f6d1f013330c8b19747892ac5477c7af441bae5be1297ccf89e620",
+      "bytes": 96010,
+      "lines": 8,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "InputMaskReact.languageResources.js",
+      "sha256": "322fb41cc68493eb5d1b60cc2e0c2637c1c852b6d5712ef6c526bf31a3d407f9",
+      "bytes": 1871,
+      "lines": 28,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "InputMaskReact.model.js",
+      "sha256": "ea0e4e5061d7e0db9c408fecfb8e6f2f2fd3333cda6d10cc732265d67c0ee6ae",
+      "bytes": 13578,
+      "lines": 278,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "JPayCoreServices_CS.model.js",
+      "sha256": "42bafa8cc1286ad16dcacaa6e08f005b50bdd6e5612ee33b6dca39c9723b1254",
+      "bytes": 90333,
+      "lines": 1906,
+      "markers": {
+        "requiredFields": 25,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 24,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "JPayPublic.MainFlow.AssessmentCalculator.mvc.js",
+      "sha256": "8f0e0e1a089c664182508fddd17ef5d9c8ac785cf2056c4f18f80e3b9344b9ec",
+      "bytes": 64930,
+      "lines": 1398,
+      "markers": {
+        "requiredFields": 6,
+        "conditions": 0,
+        "courtDependency": 26,
+        "caseDependency": 4,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "JPayPublic.MainFlow.controller.js",
+      "sha256": "78886986edd620660feb9e094753c9a02b2c3cc78c28bc7e495fb090739f5565",
+      "bytes": 2706,
+      "lines": 70,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "JPayPublic.appDefinition.js",
+      "sha256": "5a6ad4d8651f7502c3dae976f9c93a9881ad74552995be9fd28b89f4c6024284",
+      "bytes": 713,
+      "lines": 22,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "JPayPublic.controller.js",
+      "sha256": "5056758248302f3c291f5a18a3a43bb9067fc89b06253fee6505c069961fb3b3",
+      "bytes": 15819,
+      "lines": 308,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "JPayPublic.index.js",
+      "sha256": "18d9ac891f86f1d3a980b1effcf9dd9f64b1bef87d2a13999aefeeee88883336",
+      "bytes": 1266,
+      "lines": 40,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "JPayPublic.languageResources.js",
+      "sha256": "5d7359b875702dfce29a1e7f78d9dd97142634b54fbf11ae74b78dfcd2c21bef",
+      "bytes": 1930,
+      "lines": 28,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "JPayPublic.model.js",
+      "sha256": "06282f601de676cc93eb333159f604b59dea6a0bf25853d18012d924a6b1af76",
+      "bytes": 93199,
+      "lines": 1927,
+      "markers": {
+        "requiredFields": 41,
+        "conditions": 0,
+        "courtDependency": 107,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "JPayPublic.referencesHealth.js",
+      "sha256": "f208748aa4494f3ffec816eb8f5424d3e49b236d89f07e3fe40df479eb10053c",
+      "bytes": 1328,
+      "lines": 32,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "JPayPublic_CW.Common.ApplicationTitle.mvc.js",
+      "sha256": "6b35c8f5fd12c74eec373ec4bbd38f73e5cb846cdf5d8fadae4049cd323c16f7",
+      "bytes": 8039,
+      "lines": 228,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "JPayPublic_CW.Common.Menu.mvc.js",
+      "sha256": "8b5f62fc1f4da25e2d6142a86d80b41477834006e7784b08aea2321e6cfdbb00",
+      "bytes": 13171,
+      "lines": 355,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "JPayPublic_CW.Common.MenuIcon.mvc.js",
+      "sha256": "5fd31b4ff1b2b97954b340d4f96e8fbae11414961687211262c6977ba653718b",
+      "bytes": 10057,
+      "lines": 277,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "JPayPublic_CW.Common.UserInfo.mvc.js",
+      "sha256": "1bc71a84e5cef29f6e6dbad405c2b975ebc25d55c24520b55f479475202a4aab",
+      "bytes": 12595,
+      "lines": 326,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "JPayPublic_CW.Layouts.LayoutTopMenu.mvc.js",
+      "sha256": "d6164418d1dbf7dca34e861265d97339c49ce067515140845ae42a94f5cfb3c1",
+      "bytes": 18015,
+      "lines": 487,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "JPayPublic_CW.Pattern.OTP.mvc.js",
+      "sha256": "f9ff7a27c9bd61f2aa9b138188942233b081e84b13c48fae64e7a8cb4e4ed09b",
+      "bytes": 23202,
+      "lines": 681,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "JPayPublic_CW.PaymentBlocks.PaymentInstructions.mvc.js",
+      "sha256": "c70743d5ec616d6abb3f9fe0cb4d6d57755d3212560c851a85a6da4096e1202d",
+      "bytes": 28730,
+      "lines": 781,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 6,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "JPayPublic_CW.PaymentBlocks.PaymentMode_Cash.mvc.js",
+      "sha256": "a3e2a1c2ffffcc94f0f43cb14ee4708600df437c0361d311af3f2316de0da103",
+      "bytes": 10249,
+      "lines": 317,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "JPayPublic_CW.PaymentBlocks.PaymentMode_LBP.mvc.js",
+      "sha256": "f06c15b40b1ea5a8b0ec8be5cd93258f2e4f6ad5b5614ba422850ff1d52dcb93",
+      "bytes": 22382,
+      "lines": 844,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "JPayPublic_CW.PaymentBlocks.SC_Payment.mvc.js",
+      "sha256": "a534f3c34a6d4845a75c6fe8aa5f94454c9954f855bcf5eb25e9b2f81c84cad5",
+      "bytes": 17214,
+      "lines": 476,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 17,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "JPayPublic_CW.RequestBlocks.Step1_RequestDetails.mvc.js",
+      "sha256": "e28a175c9e92fcb95c75229137eb0037a1d9b515900dd5f5ffa913a684c9796c",
+      "bytes": 23666,
+      "lines": 625,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "JPayPublic_CW.RequestBlocks.Step2_CourtDetails.mvc.js",
+      "sha256": "0fe2695ef3a78e9f0984f00c748b439fec242b942cee721c98ddd3de936b9aea",
+      "bytes": 52708,
+      "lines": 1311,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 169,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "JPayPublic_CW.RequestBlocks.Step3_CaseDetails.mvc.js",
+      "sha256": "af5fcc9dfdb950d435ec9093a8113a64bd31940403692565e9d1c8cbacfb1878",
+      "bytes": 33345,
+      "lines": 881,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 22,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "JPayPublic_CW.RequestBlocks.Step4_PersonalInformation.mvc.js",
+      "sha256": "3002d1adbf1ea81245e661c480d214db0b69f3d8128d62387b32bb8c2e90354e",
+      "bytes": 33804,
+      "lines": 962,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "JPayPublic_CW.RequestBlocks.Step5_BasicFeesWithExemption.mvc.js",
+      "sha256": "be3c2158c38de8ab4eac0064ca17f62183beb8e4188fa4354faa20343af28848",
+      "bytes": 52678,
+      "lines": 1221,
+      "markers": {
+        "requiredFields": 80,
+        "conditions": 40,
+        "courtDependency": 0,
+        "caseDependency": 12,
+        "pageLiteral": 0,
+        "visibility": 8
+      }
+    },
+    {
+      "file": "JPayPublic_CW.RequestBlocks.Step6_Assessment.mvc.js",
+      "sha256": "a0060ac31cfe656716f65f8461652c7370426e6e8d34e9f4b9e1832f5ff87227",
+      "bytes": 50744,
+      "lines": 1376,
+      "markers": {
+        "requiredFields": 2,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 13,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "JPayPublic_CW.RequestBlocks.Step7_Summary.mvc.js",
+      "sha256": "696e3c26b5b3377337771adede5d53a413e9b9e56ea4d45b9dbfe6d5eef4a6ef",
+      "bytes": 95598,
+      "lines": 3109,
+      "markers": {
+        "requiredFields": 5,
+        "conditions": 0,
+        "courtDependency": 38,
+        "caseDependency": 2,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "JPayPublic_CW.RequestBlocks.Step8_AssessmentDetails.mvc.js",
+      "sha256": "6c705bd4ee96ff5a3f54702cdeab37359fb1329ab20878ac3b0842e5b5ec18d8",
+      "bytes": 76745,
+      "lines": 2222,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 44,
+        "caseDependency": 3,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "JPayPublic_CW.RequestBlocks.Step9_Payment_Cheque.mvc.js",
+      "sha256": "2763377c0a207a9e217a24f3703f39c468c72c76afdbe3e05e5606eab9230979",
+      "bytes": 20127,
+      "lines": 523,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 3,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "JPayPublic_CW.RequestBlocks.Step9_Payment_OnlineBanking.mvc.js",
+      "sha256": "84dbfdca2163aa11be13f2843b377b318a1d2f0638143ab910249a8e5bd0ed52",
+      "bytes": 28889,
+      "lines": 647,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 5,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "JPayPublic_CW.clientVariables.js",
+      "sha256": "b7b83e108d7ec25259e1e4b4b447e6613cf2b6a950a882434b6044e3b08d8eef",
+      "bytes": 1295,
+      "lines": 29,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "JPayPublic_CW.controller.js",
+      "sha256": "5bd9ef899626ef1dfae084095c6a807a16826549c68d60f36b8950758b5bddce",
+      "bytes": 31279,
+      "lines": 566,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "JPayPublic_CW.languageResources.js",
+      "sha256": "f8c7262a1860b34ba28a85ec77c6c67a18dd52b11d903ab0526bde8203bd16ef",
+      "bytes": 1933,
+      "lines": 28,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "JPayPublic_CW.model.js",
+      "sha256": "f7725ccefe087e935abebd3b083d5dc6f3691804cd77b2c01436a6c7d9c4801c",
+      "bytes": 243681,
+      "lines": 4585,
+      "markers": {
+        "requiredFields": 41,
+        "conditions": 0,
+        "courtDependency": 161,
+        "caseDependency": 102,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "JPayPublic_CW.referencesHealth.js",
+      "sha256": "23aa1dbbb04d110566d2d34f073a7c6f64734f15f3846484c65e03c812ce362e",
+      "bytes": 2555,
+      "lines": 59,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "JudiciaryBook_CS.model.js",
+      "sha256": "ae1d84ac39c390ed479746460669826bee24e5162ddea922dc8c4581c936c78d",
+      "bytes": 42938,
+      "lines": 998,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 33,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "NullDebugger.js",
+      "sha256": "7dfefdbe7c99705d702a36bf86fa43f7e4a37ff21ad0fd1663ddc8458157b65c",
+      "bytes": 5934,
+      "lines": 120,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "NumberToWords.controller.js",
+      "sha256": "ad94263d55c850f6c2a8ed2d5bf4df79114c2a2874833f221820c044425f1647",
+      "bytes": 109234,
+      "lines": 2479,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "NumberToWords.model.js",
+      "sha256": "35ab779e1ea2c25e32d1249b537741bfd75d51cd73a52a8ad5bb9b3fd6747162",
+      "bytes": 5169,
+      "lines": 117,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "OutSystems.js",
+      "sha256": "f9da21afbb3eb1954b6532dc40c2f7180d463c7914ae8956c3a6e2e129f9b839",
+      "bytes": 646714,
+      "lines": 23,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "OutSystemsManifestLoader.js",
+      "sha256": "901a7c07a93b18d14945cffc96704933b55095e4c86d97df605eef9b681d9669",
+      "bytes": 2201,
+      "lines": 2,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "OutSystemsReactView.js",
+      "sha256": "26443fef40687b660c69941c535fdd8f4ae252da0922fbf82fe43c7fc271f97f",
+      "bytes": 300174,
+      "lines": 12,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "OutSystemsReactWidgets.js",
+      "sha256": "bed052cb6bb22764e27b8985f3279de8c0ad224059e06eb336ffe9c86c062b6c",
+      "bytes": 107602,
+      "lines": 6,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "OutSystemsSettings.js",
+      "sha256": "49328c4d389f744ee816b0e04790e55bfddb8cf2f7d2651eff0787619df92c7a",
+      "bytes": 2201,
+      "lines": 46,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "OutSystemsUI.Adaptive.Columns2.mvc.js",
+      "sha256": "29687124cd39cce2df1a155fc242445b6d9a1eb65951310a317dc956115e0778",
+      "bytes": 10018,
+      "lines": 258,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "OutSystemsUI.Adaptive.Columns5.mvc.js",
+      "sha256": "292966ce8727909c2302bf6b444bcd84d9bc8ad31071510a1ab971814479281e",
+      "bytes": 10717,
+      "lines": 285,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "OutSystemsUI.Adaptive.ColumnsMediumLeft.mvc.js",
+      "sha256": "9c0b22cd773bef6ed8984112c668bbb507e8fe18a36c7c75d5306dd8e339981f",
+      "bytes": 10164,
+      "lines": 258,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "OutSystemsUI.Adaptive.ColumnsSmallRight.mvc.js",
+      "sha256": "cfcdcd9a78affcff9f807cb46079f725f719cb919f809f8d3017ab562da1e98a",
+      "bytes": 10164,
+      "lines": 258,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "OutSystemsUI.Content.AccordionItem.mvc.js",
+      "sha256": "6d55b9891b24fede544b364548ab75f8aeb89bd2066ead936714566474cf98ad",
+      "bytes": 27447,
+      "lines": 606,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "OutSystemsUI.Content.Section.mvc.js",
+      "sha256": "e1c93d6e1540ead499393b924eb654f83dca227702a6200c5dbdbef96d67e416",
+      "bytes": 8809,
+      "lines": 240,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "OutSystemsUI.MWO.js",
+      "sha256": "a4a965a69a546df307d95fa24c33a004489e7ddd4610a54c473c8c9ae4224e49",
+      "bytes": 13699,
+      "lines": 1,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "OutSystemsUI.Numbers.ProgressBar.mvc.js",
+      "sha256": "a1a7d997a25937004ffbd6e27cb7f2a22ae5f910e2d8d259b282c1a9dbd0cd19",
+      "bytes": 25371,
+      "lines": 546,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "OutSystemsUI.Numbers.ProgressCircle.mvc.js",
+      "sha256": "16861ebaee011e03e8606ea551dfcf224079a0c8f60660e83fb912b0ba6ef0fe",
+      "bytes": 27581,
+      "lines": 589,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "OutSystemsUI.OutSystemsUI.js",
+      "sha256": "e5ea08701e74c95ce4d7dcf8cfb7ac98dd6bda06460667a581f5f9bb769392f9",
+      "bytes": 1280520,
+      "lines": 22615,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "OutSystemsUI.Utilities.InlineSVG.mvc.js",
+      "sha256": "f62c22cb5aed9bab13bcdbc24895b659043c80dacbecd07e68170df4bff42ef8",
+      "bytes": 18644,
+      "lines": 419,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "OutSystemsUI.controller.js",
+      "sha256": "e73df20c79126e84c4814ab4f42eaea47305dbdb6826b25b11bc820dfeefbef9",
+      "bytes": 1612795,
+      "lines": 28348,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "OutSystemsUI.languageResources.js",
+      "sha256": "5655102fe86608bca4412c11f2b16278579c102a97d802b57aabeb20a10c5308",
+      "bytes": 2196,
+      "lines": 31,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "OutSystemsUI.model.js",
+      "sha256": "b5a18f88d2646ca3de8114246fe589c193ea720fbd3ea9797d665d5bd530152f",
+      "bytes": 557880,
+      "lines": 11861,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "Paynamics_IS.model.js",
+      "sha256": "08c1de806300e613e30e90e51352af9a5e56dca3e9e0bf6e6c3b30d8fb7672b6",
+      "bytes": 23016,
+      "lines": 510,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "PublicDocument_CW.QR_Document.PublicDocumentQR.mvc.js",
+      "sha256": "34489f8819518c25f673632e04c6896b8dd980889567b845ec2bc90ee78a6c54",
+      "bytes": 15148,
+      "lines": 340,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "PublicDocument_CW.controller.js",
+      "sha256": "953177d88cba363e37fa805aae98d305ca4102ecacffc5bd6711400d63e05265",
+      "bytes": 1183,
+      "lines": 32,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "PublicDocument_CW.languageResources.js",
+      "sha256": "a8af5b73066380a8579285e3ca43841cbe42541a73eb35b56fa284ea10fcd8e1",
+      "bytes": 1926,
+      "lines": 28,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "PublicDocument_CW.model.js",
+      "sha256": "7717d59c1cf7bd098142d5bcd1f7df45aa7f597f4771f493c9aa59bbc0e8c07c",
+      "bytes": 68187,
+      "lines": 1334,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "PublicDocument_CW.referencesHealth.js",
+      "sha256": "6fe07bc31f8cd606197aa3f0c3a543b8e606ddb65dd3daed42f5e2d18ada43a1",
+      "bytes": 597,
+      "lines": 14,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "SCOTP_ASSETS.SC_Patterns.Loading.mvc.js",
+      "sha256": "7344b25bf9c52d4357b06fce6c485979dc210a8165ae8af31b8de2bf71c692df",
+      "bytes": 10106,
+      "lines": 304,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "SCOTP_ASSETS.controller.js",
+      "sha256": "115e04a6e1029ac7eb448664c2a002027e705cc6531a122fb3c035b2cd400480",
+      "bytes": 1148,
+      "lines": 32,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "SCOTP_ASSETS.languageResources.js",
+      "sha256": "a6d398db9f2a1e5721bffcd3fe692ac8baae815a076f758355d217419f7c4bb0",
+      "bytes": 1932,
+      "lines": 28,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "SCOTP_ASSETS.model.js",
+      "sha256": "58c41e259eff51b8e5e77384dfbab24899df39b67fc7df1dafcdab4e5ceb520a",
+      "bytes": 9761,
+      "lines": 227,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "SCQRLibrary_Lib.QRCodeStyling.js",
+      "sha256": "9ffc5c7bca10422cb337c6c8d053f89ef7ad7cad8231c5b03891400c77179254",
+      "bytes": 65614,
+      "lines": 2,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "SCQRLibrary_Lib.QRGenerator.QRGenerator.mvc.js",
+      "sha256": "f86d8bf4c92e845089026d9dce80779217bf169e224aaaecffe05c49ba9eb822",
+      "bytes": 28625,
+      "lines": 704,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "SCQRLibrary_Lib.controller.js",
+      "sha256": "82127b2ddf56e192f45d02066ac11300b4712f0d5aa16328f76936924a76d5a1",
+      "bytes": 3905,
+      "lines": 82,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "SCQRLibrary_Lib.languageResources.js",
+      "sha256": "a85643455b245b7585db579eecc3de87ecb8e51ad6ea121afdabd082f49d95cb",
+      "bytes": 1924,
+      "lines": 28,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "SCQRLibrary_Lib.model.js",
+      "sha256": "83ba3f535f046aa455292e2bb01883e0bb9fcc3945ed4971c85036e7e19494a4",
+      "bytes": 87662,
+      "lines": 1928,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "UltimatePDF.Visibility.HideOnPrint.mvc.js",
+      "sha256": "340ff69f10e5f94ee9ee3712644d9eea5b11f1a327876e584773c642795e7602",
+      "bytes": 6339,
+      "lines": 177,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "UltimatePDF.controller.js",
+      "sha256": "dd30532e1413500b80a6622b9cd8c7fbe8b7e63c455530caba0ec71dbacb7ca5",
+      "bytes": 68355,
+      "lines": 1361,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "UltimatePDF.languageResources.js",
+      "sha256": "e7e42bdfdcefbcc277f70cacea0de37efdd77f8aef2b011a752bdcb974c98f0b",
+      "bytes": 1931,
+      "lines": 28,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "UltimatePDF.model.js",
+      "sha256": "69ccde5f9349f169af7c965ce4707d2a652de166d4f7143d1641ba9e2b56af10",
+      "bytes": 43964,
+      "lines": 962,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "eAssessmentService_CS.model.js",
+      "sha256": "359a704fdd949e696a02aeae482eb9d004a1d9494ac59ec2efd6b095e802b0da",
+      "bytes": 44549,
+      "lines": 911,
+      "markers": {
+        "requiredFields": 3,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 12,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "eAssessmentService_CW.controller.js",
+      "sha256": "201eb8e19095b4da4f94b4e0277cbcdde76153a191b896110e5f7bf1a7063a87",
+      "bytes": 9297,
+      "lines": 186,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "eAssessmentService_CW.eAssessment_Blocks.Installments.mvc.js",
+      "sha256": "4c48d90e4a40d7b033495ab22762a5cbe4d65dcca58628c4523352b1b1876364",
+      "bytes": 17473,
+      "lines": 418,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "eAssessmentService_CW.eAssessment_Blocks.Particulars.mvc.js",
+      "sha256": "c1a3dae9c9ffac63eecde44f1393dc688efe3b9084e216161efef4ca2549cc9b",
+      "bytes": 19413,
+      "lines": 442,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "eAssessmentService_CW.languageResources.js",
+      "sha256": "2801083ed504b6cf934a69d9c6db22a94150bffa43629c2cd7ee519831a2cb78",
+      "bytes": 1941,
+      "lines": 28,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "eAssessmentService_CW.model.js",
+      "sha256": "455f905f4b11374e1a02e842cf7d031bb4e2fdaf9ad296ae314ee07026355e94",
+      "bytes": 325841,
+      "lines": 6358,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 1,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "eAssessmentService_CW.referencesHealth.js",
+      "sha256": "39665834164b06174eca71d9cc3f058f143a21fe164e30e18c85b96d92f54951",
+      "bytes": 1327,
+      "lines": 29,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "eAssessment_CS.model.js",
+      "sha256": "f03550ae87cfc12e05f49d161ddef421383b1c6e6256727a343a2fa4c792d581",
+      "bytes": 43941,
+      "lines": 992,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 24,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "eAssessment_Eng.controller.js",
+      "sha256": "f000cc97619e220bbf5d5567065c29b152ca4283058464f7f8b07fc86a3dbc99",
+      "bytes": 184034,
+      "lines": 3660,
+      "markers": {
+        "requiredFields": 11,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "eAssessment_Eng.model.js",
+      "sha256": "a6b15ce6819dd62dbb2dffb48416886789d68ac80918b6254ba0b9233cfc01d0",
+      "bytes": 81739,
+      "lines": 1807,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "ePayment_CS.model.js",
+      "sha256": "002776cca16fdb92a11e0879c679656f9575025a46a9439cd0a8a22223ae45e8",
+      "bytes": 102829,
+      "lines": 2141,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 3,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "ePayment_CW.CoreWidgets.OfficialReceiptPreview_v2.mvc.js",
+      "sha256": "3e783b0be4641eb85e80872e3427c78e3947af31245fca0f5753aac5593e1c13",
+      "bytes": 115665,
+      "lines": 3136,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 19,
+        "caseDependency": 10,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "ePayment_CW.CoreWidgets.PaymentDetails.mvc.js",
+      "sha256": "5ce6e96e050d9f5139e85a34e9128959462624848641a783caf52fe6971589b9",
+      "bytes": 28305,
+      "lines": 697,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "ePayment_CW.CoreWidgets.PaymentMethods2.mvc.js",
+      "sha256": "60568a7e07cd0549b19d07ab38e4ad085ac5841e2b850c7232747833a2c66c17",
+      "bytes": 33439,
+      "lines": 1225,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "ePayment_CW.CoreWidgets.SelectPaymentMethod_JEPS.mvc.js",
+      "sha256": "6abd415d31edadd451d17158c332d570de36c1cfbff4e574d53387bdcc30c83d",
+      "bytes": 38974,
+      "lines": 773,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "ePayment_CW.controller.js",
+      "sha256": "d8bb26c1f4f74f91e396cf48472150dfe0b1d2964014acbc0c09be8621cf4801",
+      "bytes": 16890,
+      "lines": 364,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 31,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "ePayment_CW.languageResources.js",
+      "sha256": "d83594da09b2d490d3808df1f7d7ffa1782794bd590b1542b6c7a536279ac1f8",
+      "bytes": 1920,
+      "lines": 28,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "ePayment_CW.model.js",
+      "sha256": "84e8df717a93330d5b8c8f49713b4852c46352ea871573c686dd6b22201951e6",
+      "bytes": 197410,
+      "lines": 3787,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 134,
+        "caseDependency": 95,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    },
+    {
+      "file": "ePayment_CW.referencesHealth.js",
+      "sha256": "b8cc3cca1da109c67d6f50a059907e6739eaef03849bb5b0d186cf91a099d06d",
+      "bytes": 2471,
+      "lines": 59,
+      "markers": {
+        "requiredFields": 0,
+        "conditions": 0,
+        "courtDependency": 0,
+        "caseDependency": 0,
+        "pageLiteral": 0,
+        "visibility": 0
+      }
+    }
+  ]
+}

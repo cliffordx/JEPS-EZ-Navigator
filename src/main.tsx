@@ -216,6 +216,10 @@ function App() {
           )}
         </section>
         <details>
+          <summary>How fee requirements vary</summary>
+          <p>JEPS supplies required fields for the selected transaction and exemption condition. Complete only the fields it displays. For the verified certification route without exemption, Number of Pages is required. Other transactions may request different information.</p>
+        </details>
+        <details>
           <summary>Observed dropdowns · Request Details (1/7)</summary>
           <p>
             Initial options only. These lists do not establish which service
