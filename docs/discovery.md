@@ -21,3 +21,7 @@ Checked 18 December 2026, 05:17 UTC. This bounded review compares the [Mandaue o
 4. Keep subsequent screens private. Only promote reviewed non-personal evidence from real transactions to L4. The capture tool never runs on those screens. No fabricated identities, repeated assessments, payment attempts or private API calls.
 
 One browser interaction may trigger multiple operations. Neither a request ceiling nor the point where JEPS persists a record is known. The local 1,000-resolution regression exercises only the static guide.
+
+## Other Collections and Others
+
+Both labels appeared as Case Category options at Step 3 for Other Services → Individual → Office of the Clerk of Court, Mandaue City, Cebu. The saved session selected Miscellaneous and Other Fees. Neither sibling category was selected, so neither dependent Case Type list, fee requirement nor subsequent screen was observed. The Navigator lists both as L1 for the observed context and withholds route instructions.

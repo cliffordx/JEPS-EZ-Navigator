@@ -59,7 +59,7 @@ The [second trace](../data/observations/certification.json) covers Certifying Co
 
 | Highest evidence per intent | Count | What the guide may show |
 | --- | ---: | --- |
-| L1 · Catalogued | 3 | Initial service option only |
+| L1 · Catalogued | 5 | Three initial service options and two Mandaue Case Category options |
 | L2 · Navigation observed | 14 | Mandaue context through a listed Case Type, no instructions beyond it |
 | L3 · Requirements identified | 0 | Source-backed requirements alongside partial navigation, no full route |
 | L4 · End-to-end | 2 | Seven screens through Summary for the observed conditions |

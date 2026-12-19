@@ -1,5 +1,5 @@
 {
-  "version": "0.3.0",
+  "version": "0.3.1",
   "evidence": [
     {
       "id": "faq",
@@ -314,6 +314,28 @@
       "aliases": [
         "Posting and Publication Fee - Sec. 10(h)",
         "posting and publication"
+      ],
+      "evidence": [
+        "mandaue"
+      ]
+    },
+    {
+      "id": "collections",
+      "label": "Other Collections",
+      "aliases": [
+        "other collections",
+        "other collections case category"
+      ],
+      "evidence": [
+        "mandaue"
+      ]
+    },
+    {
+      "id": "others",
+      "label": "Others",
+      "aliases": [
+        "others",
+        "others case category"
       ],
       "evidence": [
         "mandaue"
@@ -1376,6 +1398,26 @@
       "navigation": {
         "prefix": "mandaue-notary-book",
         "caseType": "publication"
+      }
+    },
+    {
+      "intent": "collections",
+      "level": "L1",
+      "reason": "Observed in Step 3 at the Mandaue City clerk’s office under Other Services and Individual. No Case Types or later screens were captured for this category.",
+      "listed": {
+        "context": "mandaue-caseCategory",
+        "option": "collections",
+        "place": "mandaue"
+      }
+    },
+    {
+      "intent": "others",
+      "level": "L1",
+      "reason": "Observed in Step 3 at the Mandaue City clerk’s office under Other Services and Individual. No Case Types or later screens were captured for this category.",
+      "listed": {
+        "context": "mandaue-caseCategory",
+        "option": "others",
+        "place": "mandaue"
       }
     }
   ]

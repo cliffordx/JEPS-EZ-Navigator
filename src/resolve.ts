@@ -158,6 +158,9 @@ export function resolve(
     ?.evidence?.forEach((e) => evidence.add(e));
   const coverage = d.coverage.find((c) => c.intent === intent)!;
   if (coverage.listed) {
+    const observedPlace = coverage.listed.place;
+    if (observedPlace && slots.place && slots.place.value !== observedPlace)
+      return result("coverage_gap");
     const context = d.contexts.find((c) => c.id === coverage.listed!.context)!;
     evidence.add(context.evidence);
     level = coverage.level;

@@ -47,7 +47,7 @@ it.each<Record<string, string>>([
   });
 });
 it("shows partial evidence without inheriting instructions", () => {
-  expect(coverageReport(d).levels).toEqual({ L1: 3, L2: 14, L3: 0, L4: 2 });
+  expect(coverageReport(d).levels).toEqual({ L1: 5, L2: 14, L3: 0, L4: 2 });
   expect(resolve("file case", {}, d)).toMatchObject({ level: "L1", steps: [] });
   for (const query of [
     "certified copy with archived search in Mandaue",
@@ -112,3 +112,22 @@ it("repeats 1,000 offline resolutions with stable results", () => {
     );
   }
 });
+
+it.each(["Other Collections", "Others"])(
+  "lists %s without assigning a case type or route",
+  (label) => {
+    expect(resolve(label + " in Mandaue", {}, d)).toMatchObject({
+      level: "L1",
+      status: "coverage_gap",
+      preview: ["Case Category → " + label],
+      steps: [],
+      requirements: [],
+      routeIds: [],
+    });
+    expect(resolve(label + " in Manila", {}, d)).toMatchObject({
+      status: "coverage_gap",
+      preview: [],
+      steps: [],
+    });
+  },
+);

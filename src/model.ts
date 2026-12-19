@@ -95,7 +95,9 @@ const data = z.strictObject({
       intent: id,
       reason: label,
       level: z.enum(["L1", "L2", "L3", "L4"]).optional(),
-      listed: z.strictObject({ context: id, option: id }).optional(),
+      listed: z
+        .strictObject({ context: id, option: id, place: id.optional() })
+        .optional(),
       navigation: z
         .strictObject({
           prefix: id,
@@ -245,6 +247,8 @@ export function parseCatalog(raw: unknown): Catalog {
       (level === "L2" || level === "L3") !== !!navigation
     )
       throw Error("Missing coverage binding");
+    if (listed?.place && !d.places.some((p) => p.id === listed.place))
+      throw Error("Unknown catalogue location");
     if (
       listed &&
       !d.contexts.some(
